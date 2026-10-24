@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kreis-Lernbüro</title>
+<style>
+:root{--g:#00975a;--gd:#00693e;--gl:#e3f3ea;--o:#e8890c;--ol:#fdeed8;--p:#b8306b;--pl:#fbe6ef;--b:#2a73b8;--bl:#e3eefa;--ink:#1d2a33;--mut:#55656f;--bg:#f4f7f5;--card:#fff;--line:#d3ddd8;--r:#c62828;--rl:#fde8e8}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Century Gothic","Avenir Next","Avenir",-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.5}
+header{background:var(--g);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header .logo{font-weight:700;font-size:22px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+header .sp{flex:1}
+header button{background:rgba(255,255,255,.18);color:#fff;border:2px solid rgba(255,255,255,.6);border-radius:12px;padding:8px 14px;font:inherit;font-size:17px;cursor:pointer}
+main{max-width:920px;margin:0 auto;padding:18px 16px 80px}
+h1{font-size:30px;margin:10px 0 6px;color:var(--gd)}
+h2{font-size:25px;margin:22px 0 10px;color:var(--gd)}
+h3{font-size:22px;margin:16px 0 8px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.bcard{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);display:block;position:relative}
+.bcard:active{transform:scale(.98)}
+.bcard .nr{display:inline-flex;width:42px;height:42px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;align-items:center;justify-content:center;font-size:21px;margin-right:8px}
+.bcard .t{font-weight:700;font-size:20px}
+.bcard .m{color:var(--mut);font-size:16px;margin-top:6px}
+.ln{border-radius:16px;padding:14px 16px;font-weight:700;display:flex;gap:12px;align-items:center}
+.ln.klein{background:var(--ol);border:2px dashed var(--o);color:#8a4c00}
+.ln.gross{background:var(--pl);border:2px dashed var(--p);color:#7d1846}
+.ln .ic{font-size:30px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.steps button{flex:1 1 auto;min-width:110px;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 8px;font:inherit;font-size:16px;cursor:pointer;color:var(--ink)}
+.steps button.on{background:var(--g);border-color:var(--g);color:#fff;font-weight:700}
+.btn{display:inline-block;background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 20px;font:inherit;font-size:19px;font-weight:700;cursor:pointer;text-decoration:none;margin:6px 6px 6px 0}
+.btn.sec{background:#fff;color:var(--gd);border:2px solid var(--g)}
+.btn.help{background:var(--b)}
+.btn.small{padding:8px 14px;font-size:16px}
+.task{border:2px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.task.ok{border-color:var(--g);background:var(--gl)}
+.task .q{margin-bottom:10px}
+.task .qn{display:inline-block;background:var(--ink);color:#fff;border-radius:8px;padding:0 9px;margin-right:6px;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.ans{font:inherit;font-size:22px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;width:170px}
+.unit{font-weight:700;color:var(--mut)}
+.fb{margin-top:8px;font-weight:700}
+.fb.good{color:var(--gd)}
+.fb.bad{color:var(--r)}
+.tip{background:var(--bl);border-left:6px solid var(--b);border-radius:10px;padding:10px 12px;margin-top:8px}
+.sol{background:#fff;border:2px solid var(--g);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:18px}
+.mc button{font:inherit;font-size:18px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;margin:4px 6px 4px 0;cursor:pointer;color:var(--ink)}
+.mc button.wrong{border-color:var(--r);background:var(--rl)}
+.mc button.right{border-color:var(--g);background:var(--gl)}
+.merk{background:#fff;border:3px solid var(--g);border-radius:16px;padding:20px 22px;font-size:22px;line-height:1.7}
+.merk h3{color:var(--gd);font-size:25px;margin-top:0;text-decoration:underline}
+.merk .f{display:inline-block;background:var(--gl);border:2px solid var(--g);border-radius:10px;padding:2px 14px;font-weight:700;font-size:24px}
+.merk p{margin:8px 0}
+.hint{background:var(--ol);border-radius:12px;padding:12px 14px;margin:10px 0}
+.box{border-radius:14px;padding:14px 16px;margin:12px 0}
+.box.blue{background:var(--bl)}
+.box.green{background:var(--gl)}
+.box.pink{background:var(--pl)}
+.lv{display:flex;gap:8px;margin:10px 0}
+.lv button{flex:1;font:inherit;font-size:22px;padding:10px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.lv button.on{border-color:var(--o);background:var(--ol);font-weight:700}
+.lv button .rec{display:block;font-size:13px;color:var(--o);font-weight:700}
+.wort{display:flex;flex-wrap:wrap;gap:8px}
+.wort span{background:#fff;border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-size:18px}
+.wort span b{color:var(--b)}
+.progress{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.progress div{height:100%;background:var(--g);transition:width .3s}
+svg{max-width:100%;height:auto;display:block}
+input[type=range]{width:100%;height:36px}
+.big{font-size:26px;font-weight:700}
+.center{text-align:center}
+.kr-task{font-size:30px;font-weight:700;margin:10px 0}
+.timer{font-size:44px;font-weight:700;color:var(--gd);text-align:center}
+.hk{border:3px solid var(--b);border-radius:16px;background:#fff;margin:12px 0;overflow:hidden}
+.merk .datum{float:right;margin:-6px -8px 8px 16px;border-left:3px solid #c62828;padding:4px 10px;font-size:18px;color:#55656f;background:#fff}
+.merk .hb{margin:10px 0 14px;border:2px dashed #9aa8a1;border-radius:10px;padding:6px;background:#fff}
+.clvl{font-size:24px;font-weight:700;color:#a35d00;background:var(--ol);border-radius:12px;padding:8px 14px;display:inline-block;margin:6px 0}
+.task.locked input{background:#f1f1f1}
+.task.wrongc{border-color:var(--r);background:var(--rl)}
+.hk summary{background:var(--bl);padding:12px 16px;font-weight:700;cursor:pointer;font-size:20px;list-style:none}
+.hk summary::-webkit-details-marker{display:none}
+.hk .in{padding:12px 16px}
+small.m{color:var(--mut)}
+@media (max-width:600px){body{font-size:18px}.merk{font-size:19px;padding:14px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#start"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="none" stroke="#fff" stroke-width="3"/><line x1="17" y1="17" x2="31" y2="17" stroke="#fff" stroke-width="3"/><circle cx="17" cy="17" r="3" fill="#fff"/></svg>Kreis-Lernbüro</a>
+  <span class="sp"></span>
+  <button onclick="go('kopf')">🧠 Kopfrechnen</button>
+  <button onclick="go('hilfe')">🛟 Hilfe</button>
+</header>
+<main id="app"></main>
+
+<script>
+/* ===== Hilfsfunktionen ===== */
+const P=3.14;
+const r2=x=>Math.round((x+1e-9)*100)/100;
+const r3=x=>Math.round((x+1e-9)*1000)/1000;
+const f=x=>Number(x).toLocaleString('de-DE',{maximumFractionDigits:4,useGrouping:Math.abs(x)>=10000});
+const BLOCK='Schreibe auf dein Blockblatt (Register <b>Mathe Übung</b>): <b>gegeben – gesucht – Formel – Rechnung – Antwortsatz</b>.';
+
+/* Aufgaben-Generatoren: q = Frage, a = Ergebnis, e = Einheit, h = gestufte Hilfen (ohne Ergebnis), l = Lösungsweg (erst nach richtiger Antwort) */
+function uD(d,e,q){const u=r2(d*P);return{q:q||`Ein Kreis hat den Durchmesser <b>d = ${f(d)} ${e}</b>. Berechne den Umfang.`,a:u,e,
+ h:['Was ist gegeben? Was ist gesucht? Schreibe es auf.','Die Formel für den Umfang heißt: <b>U = d · π</b> (π ≈ 3,14).',`Setze ein: U = ${f(d)} ${e} · 3,14. Rechne jetzt selbst aus.`],
+ l:`gegeben: d = ${f(d)} ${e}<br>gesucht: U<br>Formel: U = d · π<br>U = ${f(d)} ${e} · 3,14<br>U = ${f(u)} ${e}<br>Antwort: Der Umfang beträgt ${f(u)} ${e}.`}}
+function uR(r,e,q){const d=r2(2*r),u=r2(d*P);return{q:q||`Ein Kreis hat den Radius <b>r = ${f(r)} ${e}</b>. Berechne den Umfang.`,a:u,e,
+ h:['Achtung: Gegeben ist der <b>Radius</b>, nicht der Durchmesser!','Rechne zuerst den Durchmesser aus: <b>d = 2 · r</b>.','Dann: <b>U = d · π</b>. Setze deinen Durchmesser ein.'],
+ l:`gegeben: r = ${f(r)} ${e}<br>gesucht: U<br>d = 2 · r = 2 · ${f(r)} ${e} = ${f(d)} ${e}<br>Formel: U = d · π<br>U = ${f(d)} ${e} · 3,14<br>U = ${f(u)} ${e}<br>Antwort: Der Umfang beträgt ${f(u)} ${e}.`}}
+function dU(u,e,q){const d=r2(u/P);return{q:q||`Ein Kreis hat den Umfang <b>U = ${f(u)} ${e}</b>. Berechne den Durchmesser.`,a:d,e,
+ h:['Gegeben ist der <b>Umfang</b>. Gesucht ist der <b>Durchmesser</b>.','Du rechnest rückwärts: Aus „mal π“ wird „geteilt durch π“: <b>d = U : π</b>.',`Mache zuerst einen Überschlag: ${f(u)} : 3. Rechne dann genau mit 3,14.`],
+ l:`gegeben: U = ${f(u)} ${e}<br>gesucht: d<br>Formel: d = U : π<br>Überschlag: ${f(u)} : 3 ≈ ${f(Math.round(u/3*10)/10)}<br>d = ${f(u)} ${e} : 3,14<br>d ≈ ${f(d)} ${e}<br>Antwort: Der Durchmesser ist ${f(d)} ${e} lang.`}}
+function rU(u,e,q){const d=r2(u/P),r=r2(d/2);return{q:q||`Ein Kreis hat den Umfang <b>U = ${f(u)} ${e}</b>. Berechne den Radius.`,a:r,e,
+ h:['Du brauchst zwei Schritte: erst den Durchmesser, dann den Radius.','Schritt 1: <b>d = U : π</b>','Schritt 2: <b>r = d : 2</b>'],
+ l:`gegeben: U = ${f(u)} ${e}<br>gesucht: r<br>d = U : π = ${f(u)} ${e} : 3,14 ≈ ${f(d)} ${e}<br>r = d : 2 = ${f(d)} ${e} : 2 ≈ ${f(r)} ${e}<br>Antwort: Der Radius ist ${f(r)} ${e} lang.`}}
+function aR(r,e,q){const A=r2(r*r*P);return{q:q||`Ein Kreis hat den Radius <b>r = ${f(r)} ${e}</b>. Berechne den Flächeninhalt.`,a:A,e:e+'²',
+ h:['Gegeben ist der Radius. Gesucht ist der Flächeninhalt A.','Die Formel heißt: <b>A = r · r · π</b> (kurz: A = r² · π).',`Setze ein: A = ${f(r)} · ${f(r)} · 3,14. Die Einheit ist ${e}².`],
+ l:`gegeben: r = ${f(r)} ${e}<br>gesucht: A<br>Formel: A = r · r · π<br>A = ${f(r)} ${e} · ${f(r)} ${e} · 3,14<br>A ≈ ${f(A)} ${e}²<br>Antwort: Der Flächeninhalt beträgt ${f(A)} ${e}².`}}
+function aD(d,e,q){const r=d/2,A=r2(r*r*P);return{q:q||`Ein Kreis hat den Durchmesser <b>d = ${f(d)} ${e}</b>. Berechne den Flächeninhalt.`,a:A,e:e+'²',
+ h:['Achtung: Gegeben ist der <b>Durchmesser</b>. Für die Fläche brauchst du den <b>Radius</b>!','Rechne zuerst: <b>r = d : 2</b>.','Dann: <b>A = r · r · π</b>. Setze deinen Radius ein.'],
+ l:`gegeben: d = ${f(d)} ${e}<br>gesucht: A<br>r = d : 2 = ${f(d)} ${e} : 2 = ${f(r)} ${e}<br>Formel: A = r · r · π<br>A = ${f(r)} ${e} · ${f(r)} ${e} · 3,14<br>A ≈ ${f(A)} ${e}²<br>Antwort: Der Flächeninhalt beträgt ${f(A)} ${e}².`}}
+function rA(A,e,q){const s=r3(A/P),r=r2(Math.sqrt(s));return{q:q||`Ein Kreis hat den Flächeninhalt <b>A = ${f(A)} ${e}²</b>. Berechne den Radius.`,a:r,e,
+ h:['Schreibe die Formel auf: <b>A = r² · π</b>. Setze A ein.',`Teile durch π: r² = ${f(A)} : 3,14`,'Ziehe die Wurzel mit der <b>√</b>-Taste. Runde auf 2 Stellen.'],
+ l:`gegeben: A = ${f(A)} ${e}²<br>gesucht: r<br>Formel: A = r² · π<br>${f(A)} = r² · 3,14 &nbsp; | : 3,14<br>r² ≈ ${f(s)} &nbsp; | √<br>r ≈ ${f(r)} ${e}<br>Antwort: Der Radius ist ${f(r)} ${e} lang.`}}
+function dA(A,e,q){const s=r3(A/P),r=r2(Math.sqrt(s)),d=r2(2*r);return{q:q||`Ein Kreis hat den Flächeninhalt <b>A = ${f(A)} ${e}²</b>. Berechne den Durchmesser.`,a:d,e,
+ h:['Du brauchst zuerst den Radius: <b>A = r² · π</b>.',`r² = ${f(A)} : 3,14 – dann die Wurzel ziehen.`,'Zum Schluss: <b>d = 2 · r</b>.'],
+ l:`gegeben: A = ${f(A)} ${e}²<br>gesucht: d<br>r² = ${f(A)} : 3,14 ≈ ${f(s)}<br>r = √${f(s)} ≈ ${f(r)} ${e}<br>d = 2 · r = ${f(d)} ${e}<br>Antwort: Der Durchmesser ist ${f(d)} ${e} lang.`}}
+function qz(a){const v=Math.round(a*a*10000)/10000;return{q:`Berechne: <b>${f(a)}²</b>`,a:v,e:'',
+ h:['„Hoch 2“ heißt: Die Zahl wird <b>mit sich selbst</b> multipliziert.',`Rechne: ${f(a)} · ${f(a)}`,a%1?'Tipp: Rechne zuerst ohne Komma. Zähle dann die Stellen hinter dem Komma.':'Du kannst auch die Taste x² am Taschenrechner nutzen.'],
+ l:`${f(a)}² = ${f(a)} · ${f(a)} = ${f(v)}`}}
+function wz(x){const s=Math.sqrt(x),v=r2(s),ex=Math.abs(s-v)<1e-9;return{q:`Berechne: <b>√${f(x)}</b>${ex?'':' (runde auf 2 Stellen)'}`,a:v,e:'',
+ h:['Die Wurzel fragt: <b>Welche Zahl mal sich selbst</b> ergibt diese Zahl?','Probiere: Welche Quadratzahl liegt in der Nähe?','Nutze die Taste <b>√</b> am Taschenrechner.'],
+ l:`√${f(x)} ${ex?'=':'≈'} ${f(v)}, denn ${f(v)} · ${f(v)} ${ex?'=':'≈'} ${f(x)}`}}
+function T(q,a,e,h,l){return{q,a,e:e||'',h,l}}
+function MC(q,opts,a,h,l){return{q,mc:opts,a,h,l}}
+
+/* ===== Inhalte: 8 Bausteine, 22 Stunden ===== */
+const BS=[
+{t:'Vorwissen: Umfang und Fläche',std:2,buch:'S. 16/17',
+ wort:['der <b>Umfang</b> (U)','der <b>Flächeninhalt</b> (A)','die <b>Seitenlänge</b>','das <b>Rechteck</b>','das <b>Quadrat</b>','das <b>Dreieck</b>','die <b>Grundseite</b> (g)','die <b>Höhe</b> (h)','<b>umwandeln</b>','die <b>Einheit</b>'],
+ kann:['Ich kann Umfang und Flächeninhalt von Rechteck und Quadrat berechnen.','Ich kann den Flächeninhalt eines Dreiecks berechnen.','Ich kann Längen- und Flächeneinheiten umwandeln.'],
+ erk:`<p>Bevor es mit dem Kreis losgeht, wiederholst du, was du schon kannst.</p>
+ <div class="box blue"><b>Umfang</b> = Ich laufe einmal um die Figur herum. Wie lang ist der Weg?<br><b>Flächeninhalt</b> = Wie viel Platz ist <u>in</u> der Figur? Wie viele Kästchen passen hinein?</div>
+ <svg viewBox="0 0 660 190"><rect x="30" y="30" width="240" height="120" fill="#e3f3ea" stroke="#00975a" stroke-width="5"/>
+ ${Array.from({length:5},(_,i)=>`<line x1="${30+40*(i+1)}" y1="30" x2="${30+40*(i+1)}" y2="150" stroke="#9fd3b6"/>`).join('')}
+ ${Array.from({length:2},(_,i)=>`<line x1="30" y1="${30+40*(i+1)}" x2="270" y2="${30+40*(i+1)}" stroke="#9fd3b6"/>`).join('')}
+ <text x="150" y="178" text-anchor="middle" font-size="18">a = 6 cm</text><text x="282" y="95" font-size="18">b = 3 cm</text>
+ <text x="390" y="70" font-size="18" fill="#00693e">U = 6 + 3 + 6 + 3 = 18 cm</text><text x="390" y="110" font-size="18" fill="#00693e">A = 6 · 3 = 18 cm²</text><text x="390" y="140" font-size="15" fill="#55656f">(18 Kästchen mit 1 cm²)</text></svg>
+ <div class="box green"><b>Einheiten:</b> Bei Längen ist die Umrechnungszahl <b>10</b> (mm → cm → dm → m), aber 1 km = 1000 m.<br>Bei Flächen ist die Umrechnungszahl <b>100</b> (mm² → cm² → dm² → m²).</div>`,
+ merk:`<h3>Wiederholung: Umfang und Flächeninhalt</h3>
+ <p>Der <b>Umfang U</b> ist die Länge der Randlinie einer Figur. Man gibt ihn in Längeneinheiten an (mm, cm, dm, m, km).</p>
+ <p>Der <b>Flächeninhalt A</b> gibt an, wie groß eine Fläche ist. Man gibt ihn in Flächeneinheiten an (mm², cm², dm², m², km²).</p>
+ <p><b>Rechteck:</b><br><span class="f">U = 2 · a + 2 · b</span><br><span class="f">A = a · b</span></p>
+ <p><b>Quadrat:</b><br><span class="f">U = 4 · a</span><br><span class="f">A = a · a</span></p>
+ <p><b>Dreieck:</b><br><span class="f">A = g · h : 2</span></p>
+ <p><b>Längeneinheiten</b> – Umrechnungszahl 10:<br>1 cm = 10 mm &nbsp; 1 dm = 10 cm &nbsp; 1 m = 10 dm<br>Aber: 1 km = 1000 m</p>
+ <p><b>Flächeneinheiten</b> – Umrechnungszahl 100:<br>1 cm² = 100 mm² &nbsp; 1 dm² = 100 cm² &nbsp; 1 m² = 100 dm²</p>`,
+ check:[T('Ein Rechteck hat a = 6 cm und b = 4 cm. Wie groß ist der <b>Umfang</b>?',20,'cm',['Umfang = einmal rundherum.','U = 2 · a + 2 · b'],'U = 2 · 6 cm + 2 · 4 cm = 20 cm'),
+  T('Das gleiche Rechteck (a = 6 cm, b = 4 cm): Wie groß ist der <b>Flächeninhalt</b>?',24,'cm²',['A = a · b'],'A = 6 cm · 4 cm = 24 cm²'),
+  T('Wandle in cm um: <b>4,25 m</b>',425,'cm',['1 m = 100 cm'],'4,25 · 100 = 425 cm')],
+ ueb:{1:[T('Ein Quadrat hat die Seitenlänge a = 7 cm. Berechne den <b>Umfang</b>.',28,'cm',['Ein Quadrat hat 4 gleich lange Seiten.','U = 4 · a'],'U = 4 · 7 cm = 28 cm'),
+   T('Das Quadrat mit a = 7 cm: Berechne den <b>Flächeninhalt</b>.',49,'cm²',['A = a · a','Die Einheit ist cm².'],'A = 7 cm · 7 cm = 49 cm²'),
+   T('Ein Rechteck ist 10 cm lang und 7 cm breit. Berechne den <b>Umfang</b>.',34,'cm',['Zeichne eine Skizze. Welche Seiten sind gleich lang?','U = 2 · a + 2 · b'],'U = 2 · 10 cm + 2 · 7 cm = 34 cm'),
+   T('Das Rechteck (10 cm lang, 7 cm breit): Berechne den <b>Flächeninhalt</b>.',70,'cm²',['A = a · b'],'A = 10 cm · 7 cm = 70 cm²'),
+   T('Wandle in m um: <b>105 cm</b>',1.05,'m',['1 m = 100 cm','Teile durch 100: Das Komma rückt 2 Stellen nach links.'],'105 : 100 = 1,05 m'),
+   T('Wandle in cm um: <b>2 dm</b>',20,'cm',['1 dm = 10 cm'],'2 · 10 = 20 cm')],
+  2:[T('Ein Dreieck hat die Grundseite g = 9 m und die Höhe h = 4 m. Berechne den Flächeninhalt.',18,'m²',['A = g · h : 2','Rechne erst g · h, dann teile durch 2.'],'A = 9 m · 4 m : 2 = 18 m²'),
+   T('Ein Quadrat hat den Umfang U = 16 cm. Wie lang ist eine Seite?',4,'cm',['Ein Quadrat hat 4 gleiche Seiten.','Teile den Umfang durch 4.'],'a = 16 cm : 4 = 4 cm'),
+   T('Ein Rechteck hat den Umfang U = 16 cm. Die Seite a ist 6 cm lang. Wie lang ist b?',2,'cm',['Zwei Seiten sind je 6 cm lang. Wie viel bleibt übrig?','16 − 12 = 4. Das sind zwei Seiten b zusammen.'],'16 cm − 2 · 6 cm = 4 cm; 4 cm : 2 = 2 cm'),
+   T('Wandle in m um: <b>3455 mm</b>',3.455,'m',['1 m = 1000 mm'],'3455 : 1000 = 3,455 m'),
+   T('Wandle in dm² um: <b>7 m²</b>',700,'dm²',['Bei Flächen ist die Umrechnungszahl 100.','1 m² = 100 dm²'],'7 · 100 = 700 dm²'),
+   T('Wandle in dm² um: <b>425 cm²</b>',4.25,'dm²',['1 dm² = 100 cm²','Teile durch 100.'],'425 : 100 = 4,25 dm²')],
+  3:[T('Ein Grundstück ist rechteckig. A = 960 m², a = 40 m. Wie lang ist b?',24,'m',['A = a · b. Du kennst A und a.','Rechne rückwärts: b = A : a'],'b = 960 m² : 40 m = 24 m'),
+   T('Ein quadratisches Grundstück hat A = 400 m². Wie lang ist eine Seite?',20,'m',['A = a · a','Welche Zahl mal sich selbst ergibt 400?'],'a = 20 m, denn 20 · 20 = 400'),
+   T('Ein Dreieck hat A = 450 m² und g = 25 m. Wie groß ist die Höhe h?',36,'m',['A = g · h : 2. Rückwärts: erst · 2, dann : g.','450 · 2 = 900'],'h = 450 · 2 : 25 = 36 m'),
+   T('Laura hat 3,60 m Zaun. Damit will sie ein rechteckiges Beet ganz umzäunen. Das Beet soll 1,20 m lang sein. Wie breit kann es sein?',0.6,'m',['Der Zaun geht einmal ganz um das Beet herum. Er ist also der Umfang.','Zwei Längen: 2 · 1,20 m. Was bleibt für zwei Breiten übrig?'],'3,60 m − 2 · 1,20 m = 1,20 m; 1,20 m : 2 = 0,60 m'),
+   T('Wandle in m² um: <b>82,7 dm²</b>',0.827,'m²',['1 m² = 100 dm²','Teile durch 100.'],'82,7 : 100 = 0,827 m²')]},
+ buchA:{1:'S. 16 Nr. 2; S. 17 Nr. 6, 8',2:'S. 16 Nr. 4; S. 17 Nr. 7, 12',3:'S. 16 Nr. 5; S. 17 Nr. 10, 13'},
+ heftbild:null},
+
+{t:'Der Umfang des Kreises',runden:true,std:3,buch:'S. 20/21',
+ wort:['der <b>Kreis</b>','die <b>Kreislinie</b>','der <b>Mittelpunkt</b> (M)','der <b>Radius</b> (r)','der <b>Durchmesser</b> (d)','der <b>Umfang</b> (U)','die <b>Kreiszahl π</b> (Pi)','<b>runden</b>','<b>ungefähr</b> (≈)'],
+ kann:['Ich kenne Mittelpunkt, Radius und Durchmesser.','Ich weiß: d = 2 · r','Ich kann den Umfang mit U = d · π berechnen.'],
+ erk:`<p>Wie lang ist die Kreislinie? Wir rollen den Kreis ab! Drücke auf <b>Abrollen</b>.</p>
+ <svg id="rollsvg" viewBox="0 0 580 230"></svg>
+ <button class="btn" onclick="roll()">▶ Abrollen</button>
+ <div class="box blue" style="margin-top:10px">Die Kreislinie ist <b>etwas mehr als 3-mal so lang</b> wie der Durchmesser.<br>Diese Zahl heißt <b>Kreiszahl π</b> (sprich: Pi). Wir rechnen mit <b>π ≈ 3,14</b>.</div>
+ <h3>Probiere aus</h3><p>Verändere den Durchmesser:</p>
+ <input type="range" min="1" max="20" value="4" oninput="slU(this.value)">
+ <p class="big center" id="slu"></p>`,
+ merk:`<h3>Der Umfang des Kreises</h3>
+ <div class="hb"><p style="margin:0 0 4px"><b>🖼️ Heftbild 1 einkleben und so beschriften:</b></p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Century Gothic, Avenir Next, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><circle cx="280" cy="260" r="190" fill="#eef6f1" stroke="#000" stroke-width="5"/>
+<line x1="90" y1="260" x2="470" y2="260" stroke="#2a73b8" stroke-width="5"/>
+<line x1="280" y1="260" x2="414.35028842544403" y2="125.649711574556" stroke="#c62828" stroke-width="5"/><circle cx="280" cy="260" r="8" fill="#000"/>
+<line x1="280" y1="260" x2="600" y2="300" stroke="#000" stroke-width="2"/><circle cx="280" cy="260" r="5" fill="#000"/><line x1="605" y1="300" x2="855" y2="300" stroke="#000" stroke-width="2"/><text x="609" y="293" font-size="24" fill="#1f5fa8" font-weight="bold">Mittelpunkt M</text>
+<line x1="347.175144212722" y1="192.824855787278" x2="600" y2="130" stroke="#000" stroke-width="2"/><circle cx="347.175144212722" cy="192.824855787278" r="5" fill="#000"/><line x1="605" y1="130" x2="855" y2="130" stroke="#000" stroke-width="2"/><text x="609" y="123" font-size="24" fill="#1f5fa8" font-weight="bold">Radius r</text>
+<line x1="170" y1="260" x2="600" y2="400" stroke="#000" stroke-width="2"/><circle cx="170" cy="260" r="5" fill="#000"/><line x1="605" y1="400" x2="855" y2="400" stroke="#000" stroke-width="2"/><text x="609" y="393" font-size="24" fill="#1f5fa8" font-weight="bold">Durchmesser d</text>
+<line x1="139.89519404716336" y1="131.66199569528132" x2="600" y2="40" stroke="#000" stroke-width="2"/><circle cx="139.89519404716336" cy="131.66199569528132" r="5" fill="#000"/><line x1="605" y1="40" x2="855" y2="40" stroke="#000" stroke-width="2"/><text x="609" y="33" font-size="24" fill="#1f5fa8" font-weight="bold">Kreislinie</text>
+<text x="605" y="465" font-size="26">d = <tspan fill="#1f5fa8" font-weight="bold">2</tspan> · r</text><text x="605" y="505" font-size="26">U = <tspan fill="#1f5fa8" font-weight="bold">d</tspan> · π</text></svg></div>
+ <p>Der <b>Radius r</b> ist der Abstand vom Mittelpunkt zur Kreislinie.</p>
+ <p>Der <b>Durchmesser d</b> geht durch den Mittelpunkt von Kreislinie zu Kreislinie.</p>
+ <p><span class="f">d = 2 · r</span> &nbsp; <span class="f">r = d : 2</span></p>
+ <p>Der Umfang ist etwas mehr als 3-mal so lang wie der Durchmesser. Diese Zahl heißt <b>Kreiszahl π</b> (Pi). π ≈ 3,14</p>
+ <p><b>Formel:</b> <span class="f">U = d · π</span></p>
+ <p><b>Beispiel:</b> Ein Kreis hat den Durchmesser 4 m.<br>gegeben: d = 4 m<br>gesucht: U<br>U = d · π<br>U = 4 m · 3,14<br>U = 12,56 m<br>Antwort: Der Kreisumfang beträgt 12,56 m.</p>
+ <p>Runde auf <b>zwei Stellen nach dem Komma</b>.</p>`,
+ check:[T('Ein Kreis hat den Radius r = 3 cm. Wie groß ist der <b>Durchmesser</b>?',6,'cm',['Der Durchmesser ist doppelt so lang wie der Radius.'],'d = 2 · 3 cm = 6 cm'),
+  T('Berechne: <b>4 · 3,14</b>',12.56,'',['Rechne 4 · 3 und 4 · 0,14.'],'4 · 3,14 = 12,56'),
+  T('Berechne: <b>10 · 3,14</b>',31.4,'',['Mal 10: Das Komma rückt eine Stelle nach rechts.'],'10 · 3,14 = 31,4')],
+ ueb:{1:[uD(2,'cm'),uD(5,'cm'),uD(10,'cm'),
+   T('Ein Kreis hat den Durchmesser d = 8 cm. Wie lang ist der <b>Radius</b>?',4,'cm',['Der Radius ist halb so lang wie der Durchmesser.','r = d : 2'],'r = 8 cm : 2 = 4 cm'),
+   uD(12,'cm'),uD(4,'m','Ein rundes Beet hat einen Durchmesser von <b>4 m</b>. Es wird mit Blech eingefasst. Wie lang ist die Einfassung?')],
+  2:[uR(7,'mm'),uR(2.4,'cm'),uR(5,'km'),uD(12.6,'m'),uD(4.25,'dm'),
+   MC('Der Durchmesser eines Kreises wird <b>verdoppelt</b>. Was passiert mit dem Umfang?',['Er bleibt gleich.','Er wird doppelt so groß.','Er wird viermal so groß.'],1,['Probiere es aus: Rechne mit d = 2 cm und mit d = 4 cm.'],'U = d · π. Doppelter Durchmesser → doppelter Umfang.')],
+  3:[uD(18,'m','Beim Voltigieren läuft das Pferd im Kreis. Der Kreis hat einen Durchmesser von <b>18 m</b>. Wie viele Meter läuft das Pferd in einer Runde?'),
+   T('Ein Fahrradreifen hat 26 Zoll Durchmesser. 1 Zoll = 25,4 mm. Wie groß ist der Durchmesser in <b>mm</b>?',660.4,'mm',['Rechne Zoll in mm um.','26 · 25,4'],'d = 26 · 25,4 mm = 660,4 mm'),
+   uD(660.4,'mm','Der Reifen hat d = 660,4 mm. Welchen <b>Umfang</b> muss man in den Fahrradcomputer eingeben?'),
+   uD(31.8,'cm','Ein Messrad hat einen Durchmesser von <b>31,8 cm</b>. Wie weit rollt es bei einer Umdrehung?'),
+   T('Ina näht eine runde Tischdecke für einen Tisch mit d = 1,20 m. Die Decke soll ringsum 25 cm über die Tischkante hängen. Rundherum am Rand der Decke näht sie ein buntes Band an. Wie viele Meter Band braucht sie?',5.34,'m',['Mach eine Skizze. Der Durchmesser der Decke ist größer als der Tisch!','Die Decke hängt links <u>und</u> rechts 25 cm über: d = 1,20 m + 0,25 m + 0,25 m.','Dann: U = d · π'],'d = 1,20 m + 2 · 0,25 m = 1,70 m<br>U = 1,70 m · 3,14 ≈ 5,34 m<br>Antwort: Sie braucht etwa 5,34 m Band.')]},
+ buchA:{1:'S. 21 Nr. 6 a, b',2:'S. 21 Nr. 6, 7; S. 26 Nr. 3',3:'S. 21 Nr. 5; S. 26 Nr. 5; S. 27 Nr. 8, 12'},
+ heftbild:'Heftbild 1: Der Kreis'},
+
+{t:'Durchmesser und Radius aus dem Umfang',runden:true,std:2,buch:'S. 22/23',
+ wort:['<b>rückwärts</b> rechnen','<b>geteilt durch</b> ( : )','der <b>Überschlag</b>','<b>schätzen</b>','die <b>Umkehraufgabe</b>'],
+ kann:['Ich kann aus dem Umfang den Durchmesser berechnen: d = U : π','Ich kann aus dem Umfang den Radius berechnen.','Ich kann einen Überschlag machen (U : 3).'],
+ erk:`<p>Manchmal kennst du den <b>Umfang</b> und suchst den <b>Durchmesser</b>. Dann rechnest du rückwärts.</p>
+ <svg viewBox="0 0 520 150"><g font-size="22" text-anchor="middle">
+ <rect x="10" y="40" width="110" height="60" rx="12" fill="#e3f3ea" stroke="#00975a" stroke-width="3"/><text x="65" y="78">d</text>
+ <rect x="390" y="40" width="110" height="60" rx="12" fill="#fdeed8" stroke="#e8890c" stroke-width="3"/><text x="445" y="78">U</text>
+ <path d="M125 55 L385 55" stroke="#00975a" stroke-width="4" marker-end="url(#ag)"/><text x="255" y="45" fill="#00693e">· π</text>
+ <path d="M385 90 L125 90" stroke="#e8890c" stroke-width="4" marker-end="url(#ao)"/><text x="255" y="122" fill="#a35d00">: π</text></g>
+ <defs><marker id="ag" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#00975a"/></marker><marker id="ao" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#e8890c"/></marker></defs></svg>
+ <div class="box blue">Aus <b>„mal π“</b> wird beim Rückwärtsrechnen <b>„geteilt durch π“</b>.<br>Und den Radius bekommst du dann mit <b>r = d : 2</b>.</div>
+ <div class="box green"><b>Überschlag:</b> Rechne zuerst mit π ≈ 3. Dann weißt du ungefähr, was herauskommen muss.<br>Beispiel: U = 30 m → 30 : 3 = 10 → d ist ungefähr 10 m.</div>`,
+ merk:`<h3>Durchmesser und Radius aus dem Umfang berechnen</h3>
+ <p>Wenn der Umfang gegeben ist, rechnet man rückwärts:</p>
+ <p><span class="f">d = U : π</span> &nbsp; <span class="f">r = d : 2</span></p>
+ <p><b>Beispiel:</b> Ein Brunnen hat einen Umfang von 7,5 m. Wie groß ist der Durchmesser?</p>
+ <p>gegeben: U = 7,5 m<br>gesucht: d<br>Überschlag: 7,5 : 3 = 2,5<br>d = U : π<br>d = 7,5 m : 3,14<br>d ≈ 2,39 m<br>Antwort: Der Durchmesser ist etwa 2,39 m lang.</p>`,
+ check:[uD(6,'cm'),T('Berechne: <b>31,4 : 3,14</b>',10,'',['Wie oft passt 3,14 in 31,4?'],'31,4 : 3,14 = 10'),
+  T('Ein Kreis hat d = 12 m. Wie groß ist der <b>Radius</b>?',6,'m',['r = d : 2'],'r = 12 m : 2 = 6 m')],
+ ueb:{1:[dU(31.4,'cm'),dU(9.42,'cm'),dU(62.8,'m'),dU(15.7,'mm'),rU(31.4,'cm'),
+   MC('Überschlag: Ein Kreis hat den Umfang <b>U = 30 m</b>. Wie groß ist der Durchmesser ungefähr?',['ca. 3 m','ca. 10 m','ca. 90 m'],1,['Rechne mit π ≈ 3: 30 : 3'],'30 : 3 = 10 → d ≈ 10 m')],
+  2:[dU(180,'m','Julian fährt mit dem Fahrrad einmal um einen runden See. Sein Fahrradcomputer zeigt <b>180 m</b>. Wie groß ist der Durchmesser des Sees?'),
+   dU(80,'cm','In manchen Städten darf man Bäume nur fällen, wenn der Umfang höchstens <b>80 cm</b> beträgt. Wie groß darf der Durchmesser höchstens sein?'),
+   dU(7.5,'m'),rU(20,'cm'),
+   dU(25,'m','Im Stadtpark gibt es eine Rasenkante mit <b>25 m</b> Länge. Sie wird zu einem Kreis gelegt. Welchen Durchmesser hat das Beet?')],
+  3:[dU(40000,'km','Die Erde hat am Äquator einen Umfang von ungefähr <b>40 000 km</b>. Wie groß ist der Durchmesser?'),
+   T('Ein Seil liegt straff um die Erde. Es wird um <b>1 m</b> verlängert. Um wie viel <b>cm</b> wird der Durchmesser größer?',31.85,'cm',['Nur der Umfang ändert sich: Er wird 1 m länger.','Welcher Durchmesser gehört zu 1 m Umfang? d = U : π','Rechne das Ergebnis in cm um.'],'d = 1 m : 3,14 ≈ 0,3185 m ≈ 31,85 cm'),
+   T('Das Seil hat jetzt überall den gleichen Abstand zur Erde. Wie groß ist der <b>Abstand</b> in cm? Passt eine Katze durch?',15.92,'cm',['Der Durchmesser ist um 31,85 cm größer geworden.','Der Abstand ist auf beiden Seiten gleich: Teile durch 2.'],'31,85 cm : 2 ≈ 15,92 cm → Eine Katze passt durch!'),
+   rU(56.52,'m'),
+   T('Ein Rad legt bei <b>10 Umdrehungen 20 m</b> zurück. Wie groß ist sein Durchmesser?',0.64,'m',['Wie weit kommt das Rad bei <b>einer</b> Umdrehung? Das ist der Umfang.','U = 20 m : 10. Dann: d = U : π'],'U = 20 m : 10 = 2 m<br>d = 2 m : 3,14 ≈ 0,64 m')]},
+ buchA:{1:'S. 22 Nr. 3',2:'S. 23 Nr. 4, 5, 7',3:'S. 23 Nr. 6, 8'},
+ heftbild:null},
+
+{t:'Umfang zusammengesetzter Figuren',runden:true,std:2,ln:'klein',buch:'S. 24/25',
+ wort:['der <b>Halbkreis</b>','der <b>Viertelkreis</b>','der <b>Kreisbogen</b>','die <b>Skizze</b>','<b>addieren</b> (+)','zusammengesetzt','die <b>Strecke</b>'],
+ kann:['Ich kann die Länge eines Halbkreis- und Viertelkreisbogens berechnen.','Ich kann den Umfang zusammengesetzter Figuren berechnen.'],
+ erk:`<p>Viele Figuren bestehen aus <b>Strecken</b> und <b>Kreisbögen</b>. Dann rechnest du jedes Teil einzeln und addierst.</p>
+ <svg viewBox="0 0 520 220"><path d="M200 30 L360 30 L360 190 L200 190" fill="#fff" stroke="#2a73b8" stroke-width="6"/>
+ <path d="M200 30 A80 80 0 0 0 200 190" fill="none" stroke="#e8890c" stroke-width="6"/>
+ <line x1="200" y1="30" x2="200" y2="190" stroke="#888" stroke-dasharray="6 6" stroke-width="2"/>
+ <text x="280" y="22" text-anchor="middle" font-size="18">5 cm</text><text x="372" y="115" font-size="18">5 cm</text><text x="280" y="212" text-anchor="middle" font-size="18">5 cm</text><text x="207" y="115" font-size="18" fill="#555">d = 5 cm</text>
+ <text x="12" y="80" font-size="17" fill="#a35d00">Halbkreisbogen:</text><text x="12" y="104" font-size="17" fill="#a35d00">U : 2</text>
+ <text x="390" y="60" font-size="17" fill="#2a73b8">3 Strecken</text></svg>
+ <div class="box blue">Halbkreis-Bogen = <b>U : 2</b> &nbsp;&nbsp; Viertelkreis-Bogen = <b>U : 4</b><br>Die gestrichelte Linie gehört <u>nicht</u> zum Umfang – sie liegt innen!</div>`,
+ merk:`<h3>Umfang zusammengesetzter Figuren</h3>
+ 
+ <p><b>So gehst du vor:</b><br>1. Mache eine Skizze.<br>2. Markiere gleich lange Stücke in der gleichen Farbe.<br>3. Für Kreisbögen brauchst du den Durchmesser.<br>4. Halbkreisbogen: <span class="f">U : 2</span> Viertelkreisbogen: <span class="f">U : 4</span><br>5. Addiere alle Längen.</p>
+ <div class="hb"><p style="margin:0 0 4px"><b>🖼️ Heftbild 2 einkleben und so beschriften:</b></p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Century Gothic, Avenir Next, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><path d="M330 110 L560 110 L560 340 L330 340" fill="none" stroke="#2a73b8" stroke-width="6"/>
+<path d="M330 110 A115 115 0 0 0 330 340" fill="none" stroke="#e8890c" stroke-width="6"/>
+<line x1="330" y1="110" x2="330" y2="340" stroke="#666" stroke-width="2" stroke-dasharray="10 8"/>
+<text x="445" y="96" text-anchor="middle" font-size="24">5 cm</text><text x="574" y="233" font-size="24">5 cm</text><text x="445" y="374" text-anchor="middle" font-size="24">5 cm</text>
+<text x="340" y="233" font-size="22" fill="#444">d = 5 cm</text>
+<line x1="215" y1="225" x2="60" y2="60" stroke="#000" stroke-width="2"/><circle cx="215" cy="225" r="5" fill="#000"/><line x1="20" y1="60" x2="240" y2="60" stroke="#000" stroke-width="2"/><text x="24" y="53" font-size="22" fill="#1f5fa8" font-weight="bold">Halbkreisbogen</text>
+<line x1="560" y1="150" x2="700" y2="60" stroke="#000" stroke-width="2"/><circle cx="560" cy="150" r="5" fill="#000"/><line x1="660" y1="60" x2="890" y2="60" stroke="#000" stroke-width="2"/><text x="664" y="53" font-size="22" fill="#1f5fa8" font-weight="bold">3 Seiten</text>
+<text x="20" y="440" font-size="24">Halbkreisbogen = U : <tspan fill="#1f5fa8" font-weight="bold">2</tspan></text><text x="20" y="485" font-size="24">Umfang = <tspan fill="#1f5fa8" font-weight="bold">7,85 cm</tspan> + <tspan fill="#1f5fa8" font-weight="bold">15 cm</tspan> = <tspan fill="#1f5fa8" font-weight="bold">22,85 cm</tspan></text></svg></div><p><b>Beispiel:</b> Quadrat mit a = 5 cm und Halbkreis an einer Seite</p>
+ <p>ganze Kreislinie: U = d · π = 5 cm · 3,14 = 15,7 cm<br>halbe Kreislinie: 15,7 cm : 2 = 7,85 cm<br>3 Seiten: 3 · 5 cm = 15 cm<br>Umfang: 7,85 cm + 15 cm = 22,85 cm<br>Antwort: Der Umfang der Figur ist 22,85 cm lang.</p>`,
+ check:[T('Ein Halbkreis hat d = 10 cm. Wie lang ist der <b>Kreisbogen</b> (die halbe Kreislinie)?',15.7,'cm',['Rechne zuerst die ganze Kreislinie: U = d · π.','Dann die Hälfte: U : 2'],'U = 10 cm · 3,14 = 31,4 cm; 31,4 cm : 2 = 15,7 cm'),
+  T('Ein Quadrat hat a = 5 cm. Wie lang sind <b>3 Seiten</b> zusammen?',15,'cm',['3 · 5'],'3 · 5 cm = 15 cm'),uD(4,'m')],
+ ueb:{1:[T('Ein Halbkreis hat d = 6 cm. Wie lang ist der Halbkreisbogen?',9.42,'cm',['Ganze Kreislinie: U = d · π','Dann: U : 2'],'U = 6 cm · 3,14 = 18,84 cm<br>18,84 cm : 2 = 9,42 cm'),
+   T('Ein Viertelkreis hat r = 4 cm. Wie lang ist der Viertelkreisbogen?',6.28,'cm',['Achtung, Radius! d = 2 · r','Ganze Kreislinie: U = d · π. Dann: U : 4'],'d = 8 cm<br>U = 8 cm · 3,14 = 25,12 cm<br>25,12 cm : 4 = 6,28 cm'),
+   T('Ein Halbkreis hat d = 10 cm. Berechne den <b>ganzen Umfang</b> (Kreisbogen + gerade Seite).',25.7,'cm',['Der Rand besteht aus dem Halbkreisbogen und dem Durchmesser.','Halbkreisbogen: 10 · 3,14 : 2. Dann + 10 cm.'],'Bogen: 10 cm · 3,14 : 2 = 15,7 cm<br>U = 15,7 cm + 10 cm = 25,7 cm'),
+   T('Ein Quadrat mit a = 4 cm hat an einer Seite einen Halbkreis (wie im Beispiel). Berechne den Umfang.',18.28,'cm',['Schau dir das Beispiel im Merkheft an.','Es zählen 3 Seiten des Quadrats + der Halbkreisbogen mit d = 4 cm.'],'Bogen: 4 cm · 3,14 : 2 = 6,28 cm<br>3 Seiten: 12 cm<br>U = 6,28 cm + 12 cm = 18,28 cm')],
+  2:[T('Eine 400-m-Bahn besteht aus 2 geraden Stücken (je 84,39 m) und 2 Halbkreisen mit d = 73 m. Wie lang ist die innere Kante?',398,'m',['2 Halbkreise ergeben zusammen einen ganzen Kreis!','Kreis: U = 73 m · 3,14. Dann + 2 · 84,39 m.'],'Kreis: 73 m · 3,14 = 229,22 m<br>Geraden: 2 · 84,39 m = 168,78 m<br>U = 229,22 m + 168,78 m = 398 m<br>Fabio hat recht: Innen ist die Bahn kürzer als 400 m.'),
+   T('Ein Halbkreis hat d = 6,40 cm. Berechne den ganzen Umfang der Figur.',16.45,'cm',['Halbkreisbogen + gerade Seite (der Durchmesser).'],'Bogen: 6,40 cm · 3,14 : 2 ≈ 10,05 cm<br>U = 10,05 cm + 6,40 cm = 16,45 cm'),
+   T('Ein Rechteck ist 6 cm lang. An beiden kurzen Seiten (4 cm) ist statt der Seite ein Halbkreis. Wie lang ist der Umfang?',24.56,'cm',['Skizze! Die kurzen Seiten zählen nicht mehr – dort sind Halbkreise.','2 Halbkreise mit d = 4 cm sind ein ganzer Kreis.'],'Kreis: 4 cm · 3,14 = 12,56 cm<br>2 lange Seiten: 12 cm<br>U = 24,56 cm'),
+   T('Ein Kreisring: großer Kreis d = 2,40 m, kleiner Kreis d = 1,20 m. Wie lang sind beide Kreislinien zusammen?',11.3,'m',['Berechne beide Umfänge einzeln.','Addiere sie.'],'2,40 m · 3,14 = 7,536 m<br>1,20 m · 3,14 = 3,768 m<br>zusammen ≈ 11,30 m')],
+  3:[T('Auf der Laufbahn ist jede Bahn 1,22 m breit. Wer eine Bahn weiter außen läuft, hat in beiden Kurven einen um 2 · 1,22 m größeren Durchmesser. Wie viel Meter ist eine Runde <b>außen länger</b>?',7.66,'m',['Die Geraden bleiben gleich lang. Nur die Kurven ändern sich.','Beide Kurven zusammen sind ein Kreis. Der Durchmesser wird um 2,44 m größer.','Wie viel Umfang gehört zu 2,44 m Durchmesser?'],'2,44 m · 3,14 ≈ 7,66 m<br>Die Läuferin außen bekommt etwa 7,66 m Vorsprung.'),
+   T('Ein 3 m langes Blech wird zu Wellblech geformt: lauter Halbkreise mit r = 4 cm. Wie lang ist das fertige Wellblech?',4.71,'m',['Ein Halbkreis ist so breit wie sein Durchmesser: 8 cm.','Wie viele Halbkreise passen in 300 cm?','Jeder Halbkreisbogen ist 8 · 3,14 : 2 cm lang.'],'300 cm : 8 cm = 37,5 Halbkreise<br>Bogen: 8 cm · 3,14 : 2 = 12,56 cm<br>37,5 · 12,56 cm = 471 cm = 4,71 m'),
+   T('Ein Beet besteht aus 4 Viertelkreisbögen mit r = 3 m. Wie lang ist die Metalleinfassung?',18.84,'m',['4 Viertelkreise ergeben zusammen einen ganzen Kreis.'],'d = 6 m<br>U = 6 m · 3,14 = 18,84 m'),
+   T('Ein Kreisring hat außen d = 2,40 m. Der innere Kreis ist halb so groß. Wie viel länger ist die äußere Kreislinie?',3.77,'m',['Innen: d = 1,20 m.','Berechne beide Umfänge und ziehe sie voneinander ab.'],'7,54 m − 3,77 m ≈ 3,77 m')]},
+ buchA:{1:'S. 24 Nr. 3 a',2:'S. 24 Nr. 1, 3; S. 25 Nr. 4',3:'S. 25 Nr. 5, 6; S. 27 Nr. 7, 13'},
+ heftbild:'Heftbild 2: Zusammengesetzte Figur'},
+
+{t:'Quadratzahlen und Quadratwurzeln',std:2,buch:'S. 28/29',ohneTR:true,
+ wort:['die <b>Quadratzahl</b>','<b>hoch 2</b> ( ² )','<b>quadrieren</b>','die <b>Quadratwurzel</b> ( √ )','die <b>Wurzel ziehen</b>','die <b>Umkehrung</b>','<b>zwischen</b>'],
+ kann:['Ich kann Quadratzahlen berechnen (auch mit Komma).','Ich kenne die Quadratzahlen von 1² bis 25² auswendig.','Ich kann Quadratwurzeln mit dem Taschenrechner berechnen.'],
+ erk:`<p>Ein Quadrat mit der Seitenlänge a hat den Flächeninhalt <b>a · a</b>. Das schreibt man kurz: <b>a²</b> (lies: a hoch 2).</p>
+ <input type="range" min="1" max="12" value="5" oninput="slQ(this.value)">
+ <div id="slq"></div>
+ <div class="box blue"><b>Quadratwurzel</b> ist die Umkehrung: <b>√25 = 5</b>, denn 5 · 5 = 25.<br>Die Wurzel fragt: <i>Welche Zahl mal sich selbst ergibt 25?</i></div>
+ <div class="box green">Taschenrechner: Taste <b>x²</b> zum Quadrieren, Taste <b>√</b> für die Wurzel.<br>Runde auf <b>zwei Stellen</b> nach dem Komma: √22 = 4,690… ≈ 4,69</div>`,
+ merk:`<h3>Quadratzahlen und Quadratwurzeln</h3>
+ <p>Eine Zahl mit sich selbst multiplizieren heißt <b>quadrieren</b>:</p>
+ <p><span class="f">a² = a · a</span> &nbsp; (lies: a hoch 2)</p>
+ <p>Beispiele: 5² = 5 · 5 = 25 &nbsp; 1,2² = 1,2 · 1,2 = 1,44</p>
+ <p>Die <b>Quadratwurzel</b> ist die Umkehrung des Quadrierens:</p>
+ <p><span class="f">√25 = 5</span>, denn 5 · 5 = 25</p>
+ <p>Mit dem Taschenrechner: Taste x² und Taste √. Runde auf zwei Stellen nach dem Komma: √22 ≈ 4,69</p>
+ <p><b>Quadratzahlen von 1² bis 25² (auswendig lernen):</b><br>1, 4, 9, 16, 25, 36, 49, 64, 81, 100,<br>121, 144, 169, 196, 225, 256, 289, 324, 361, 400,<br>441, 484, 529, 576, 625</p>`,
+ check:[T('Berechne: <b>7 · 7</b>',49,'',['Einmaleins!'],'7 · 7 = 49'),T('Berechne: <b>12 · 12</b>',144,'',['12 · 10 + 12 · 2'],'12 · 12 = 144'),
+  T('Welche Zahl mal sich selbst ergibt <b>81</b>?',9,'',['Probiere: 8 · 8, 9 · 9, …'],'9 · 9 = 81')],
+ ueb:{1:[qz(6),qz(9),qz(11),qz(15),wz(49),wz(144),wz(400)],
+  2:[qz(1.2),qz(0.5),qz(2.5),wz(22),wz(54),
+   T('Ein Quadrat hat den Flächeninhalt A = 225 cm². Wie lang ist eine Seite?',15,'cm',['A = a · a. Welche Zahl mal sich selbst ergibt 225?','Ziehe die Wurzel aus 225.'],'a = √225 = 15 cm')],
+  3:[wz(0.49),wz(4900),qz(0.3),
+   T('Zwischen welchen natürlichen Zahlen liegt √78? Gib die <b>kleinere</b> Zahl an.',8,'',['Welche Quadratzahlen liegen in der Nähe von 78?','8² = 64 und 9² = 81'],'64 < 78 < 81 → 8 < √78 < 9'),
+   T('Ein Quadrat hat A = 640 m². Wie lang ist eine Seite? (runde)',25.3,'m',['a = √A','Nutze die √-Taste.'],'a = √640 ≈ 25,30 m'),
+   T('Ein Quadrat hat a = 13,7 cm. Berechne den Flächeninhalt.',187.69,'cm²',['A = a²','13,7 · 13,7'],'A = 13,7² = 187,69 cm²')]},
+ buchA:{1:'S. 28 Nr. 3, 4',2:'S. 28 Nr. 5; S. 29 Nr. 2, 3',3:'S. 29 Nr. 4, 5; S. 36 Nr. 1'},
+ heftbild:null},
+
+{t:'Der Flächeninhalt des Kreises',runden:true,std:3,buch:'S. 30/31',
+ wort:['der <b>Flächeninhalt</b> (A)','die <b>Kreisfläche</b>','<b>zerschneiden</b>','das <b>Kreisstück</b>','<b>zusammensetzen</b>','r² (r <b>hoch 2</b>)','die <b>Faustformel</b>'],
+ kann:['Ich weiß, wie man die Kreisfläche aus einem Rechteck herleitet.','Ich kann den Flächeninhalt mit A = r · r · π berechnen.','Ich achte darauf: Wenn d gegeben ist, rechne ich zuerst r aus.'],
+ erk:`<p>Wir zerschneiden einen Kreis in gleich große Stücke und legen sie neu zusammen. Verändere die Anzahl der Stücke:</p>
+ <input type="range" min="0" max="3" value="1" oninput="slA(this.value)">
+ <p class="center" id="sla-n"></p>
+ <svg id="slasvg" viewBox="0 0 560 190"></svg>
+ <div class="box blue">Je mehr Stücke, desto mehr sieht es aus wie ein <b>Rechteck</b>.<br>Länge = halber Umfang = <b>r · π</b> &nbsp;&nbsp; Breite = <b>r</b><br>Rechteck: A = Länge · Breite = r · π · r = <b>r · r · π</b></div>
+ <div class="box green"><b>Überschlag (Faustformel):</b> A ≈ 3 · r · r</div>`,
+ merk:`<h3>Der Flächeninhalt des Kreises</h3>
+ 
+ <p>Man zerschneidet den Kreis in viele gleich große Stücke und legt sie zu einem Rechteck zusammen.<br>Länge: halber Umfang = r · π<br>Breite: Radius r</p><div class="hb"><p style="margin:0 0 4px"><b>🖼️ Heftbild 3 einkleben und so beschriften:</b></p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Century Gothic, Avenir Next, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><path d="M150,230 L20,229.99999999999997 A130,130 0 0 1 29.895660773532725,180.2511537925383 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L29.895660773532725,180.2511537925383 A130,130 0 0 1 58.07611844574883,138.07611844574882 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L58.07611844574883,138.07611844574882 A130,130 0 0 1 100.25115379253833,109.89566077353273 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L100.25115379253833,109.89566077353273 A130,130 0 0 1 150,100 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L150,100 A130,130 0 0 1 199.74884620746167,109.89566077353273 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L199.74884620746167,109.89566077353273 A130,130 0 0 1 241.92388155425118,138.07611844574882 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L241.92388155425118,138.07611844574882 A130,130 0 0 1 270.1043392264673,180.25115379253833 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L270.1043392264673,180.25115379253833 A130,130 0 0 1 280,230 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M150,230 L280,230 A130,130 0 0 1 270.1043392264673,279.74884620746167 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M150,230 L270.1043392264673,279.74884620746167 A130,130 0 0 1 241.92388155425118,321.9238815542512 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M150,230 L241.92388155425118,321.9238815542512 A130,130 0 0 1 199.74884620746167,350.1043392264673 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M150,230 L199.74884620746172,350.10433922646723 A130,130 0 0 1 150.00000000000006,360 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M150,230 L150,360 A130,130 0 0 1 100.25115379253833,350.1043392264673 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M150,230 L100.25115379253828,350.10433922646723 A130,130 0 0 1 58.07611844574879,321.9238815542511 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M150,230 L58.07611844574883,321.9238815542512 A130,130 0 0 1 29.895660773532725,279.74884620746167 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M150,230 L29.895660773532754,279.7488462074617 A130,130 0 0 1 20,230.00000000000009 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><line x1="150" y1="230" x2="280" y2="230" stroke="#c62828" stroke-width="4"/><text x="200" y="220" font-size="26" fill="#c62828">r</text>
+<path d="M288 230 L312 230" stroke="#000" stroke-width="3"/><path d="M310 222 L323 230 L310 238 Z"/><path d="M355.36174186209666,100 L380.72348372419333,227.50208645241997 A130,130 0 0 1 330,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M380.72348372419333,227.50208645241997 L355.36174186209666,100.00000000000001 A130,130 0 0 1 406.08522558629,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M406.08522558629,100 L431.44696744838666,227.50208645241997 A130,130 0 0 1 380.72348372419333,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M431.44696744838666,227.50208645241997 L406.08522558629,100.00000000000001 A130,130 0 0 1 456.8087093104833,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M456.8087093104833,100 L482.17045117258,227.50208645241997 A130,130 0 0 1 431.44696744838666,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M482.17045117258,227.50208645241997 L456.8087093104833,100.00000000000001 A130,130 0 0 1 507.53219303467665,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M507.5321930346767,100 L532.8939348967734,227.50208645241997 A130,130 0 0 1 482.17045117258004,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M532.8939348967734,227.50208645241997 L507.53219303467677,100.00000000000001 A130,130 0 0 1 558.2556767588701,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M558.25567675887,100 L583.6174186209666,227.50208645241997 A130,130 0 0 1 532.8939348967733,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M583.6174186209666,227.50208645241997 L558.25567675887,100.00000000000001 A130,130 0 0 1 608.9791604830633,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M608.9791604830633,100 L634.34090234516,227.50208645241997 A130,130 0 0 1 583.6174186209666,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M634.34090234516,227.50208645241997 L608.9791604830633,100.00000000000001 A130,130 0 0 1 659.7026442072566,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M659.7026442072568,100 L685.0643860693534,227.50208645241997 A130,130 0 0 1 634.3409023451601,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M685.0643860693534,227.50208645241997 L659.7026442072568,100.00000000000001 A130,130 0 0 1 710.4261279314501,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/><path d="M710.4261279314501,100 L735.7878697935467,227.50208645241997 A130,130 0 0 1 685.0643860693534,227.50208645241997 Z" fill="#fbd3a2" stroke="#000" stroke-width="1.5"/><path d="M735.7878697935467,227.50208645241997 L710.4261279314501,100.00000000000001 A130,130 0 0 1 761.1496116556434,100.00000000000001 Z" fill="#bfe5cf" stroke="#000" stroke-width="1.5"/>
+<line x1="330" y1="255.50208645241997" x2="761.1496116556434" y2="255.50208645241997" stroke="#000" stroke-width="2"/><line x1="330" y1="245.50208645241997" x2="330" y2="265.50208645242" stroke="#000" stroke-width="2"/><line x1="761.1496116556434" y1="245.50208645241997" x2="761.1496116556434" y2="265.50208645242" stroke="#000" stroke-width="2"/>
+<text x="330" y="302.50208645242" font-size="24">Länge: <tspan fill="#1f5fa8" font-weight="bold">halber Umfang = r · π</tspan></text>
+<text x="773.1496116556434" y="153.75104322621" font-size="24">Breite:</text><line x1="773.1496116556434" y1="203.75104322621" x2="863.1496116556434" y2="203.75104322621" stroke="#000" stroke-width="2"/><text x="777.1496116556434" y="196.75104322621" font-size="28" fill="#1f5fa8" font-weight="bold">r</text>
+<text x="330" y="352.50208645242" font-size="26">A = <tspan fill="#1f5fa8" font-weight="bold">r</tspan> · <tspan fill="#1f5fa8" font-weight="bold">r</tspan> · π</text></svg></div>
+ <p><b>Formel:</b> <span class="f">A = r · r · π</span><br>kurz: <span class="f">A = r² · π</span> (lies: r Quadrat mal Pi)</p>
+ <p><b>Achtung:</b> Ist der Durchmesser gegeben, rechnest du zuerst r = d : 2.</p>
+ <p><b>Beispiel:</b> Ein runder Sandkasten hat einen Durchmesser von 7 m.<br>gegeben: d = 7 m → r = 3,5 m<br>gesucht: A<br>A = r · r · π<br>A = 3,5 m · 3,5 m · 3,14<br>A ≈ 38,47 m²<br>Antwort: Der Flächeninhalt beträgt 38,47 m².</p>`,
+ check:[qz(3),T('Ein Kreis hat d = 10 cm. Wie groß ist der <b>Radius</b>?',5,'cm',['r = d : 2'],'r = 10 cm : 2 = 5 cm'),
+  T('Berechne: <b>25 · 3,14</b>',78.5,'',['100 · 3,14 = 314. Und 25 ist ein Viertel von 100.'],'25 · 3,14 = 78,5')],
+ ueb:{1:[aR(6,'cm'),aR(10,'cm'),aR(3,'m'),aR(5,'cm'),aR(1,'m')],
+  2:[aD(8,'m'),aD(16,'cm'),aR(10,'m','Bauer Maier bindet seine Ziege an einen Pflock mit einer <b>10 m</b> langen Leine. Wie viel m² Wiese kann die Ziege abgrasen?'),aD(7.5,'cm'),
+   MC('Der Radius wird <b>verdoppelt</b>. Was passiert mit dem Flächeninhalt?',['Er wird doppelt so groß.','Er wird viermal so groß.','Er bleibt gleich.'],1,['Probiere es aus: Rechne mit r = 1 cm und mit r = 2 cm.'],'r = 1 cm → A = 3,14 cm²; r = 2 cm → A = 12,56 cm² → viermal so groß!'),
+   aD(7,'m','Ein runder Sandkasten hat einen Durchmesser von <b>7 m</b>. Wie groß ist seine Fläche?')],
+  3:[aD(1.8,'m','Frau Krause will ihren runden Sitzplatz (d = <b>1,80 m</b>) pflastern. Wie groß ist die Fläche?'),
+   T('Im Baumarkt kostet das Pflaster 35 € pro m². Was kostet es für den Sitzplatz (A ≈ 2,54 m²)?',88.9,'€',['Preis = Fläche · Preis pro m²'],'2,54 · 35 € ≈ 88,90 €'),
+   MC('Die Gärtnerei verlangt einen Komplettpreis von 65 €. Welches Angebot ist günstiger?',['Baumarkt (ca. 89 €)','Gärtnerei (65 €)'],1,['Vergleiche die beiden Preise.'],'65 € ist weniger als 89 € → Gärtnerei.'),
+   aD(20,'cm','Pizza Bambini hat <b>Ø 20 cm</b>. Wie groß ist ihre Fläche? (Ø bedeutet Durchmesser)'),
+   aD(30,'cm','Pizza XL hat <b>Ø 30 cm</b>. Wie groß ist ihre Fläche?'),
+   T('Wie oft passt die Bambini-Fläche (314 cm²) in die XL-Fläche (706,5 cm²)? Ist die XL-Pizza ihr Geld (doppelter Preis) wert?',2.25,'',['Teile: XL-Fläche : Bambini-Fläche'],'706,5 : 314 = 2,25 → Man bekommt mehr als doppelt so viel Pizza. Das Angebot ist gut!')]},
+ buchA:{1:'S. 31 Nr. 6 a',2:'S. 31 Nr. 5, 6',3:'S. 31 Nr. 7, 8'},
+ heftbild:'Heftbild 3: Kreis wird zum Rechteck'},
+
+{t:'Radius aus dem Flächeninhalt',runden:true,std:2,buch:'S. 32/33',
+ wort:['die <b>Gleichung</b>','<b>einsetzen</b>','<b>umformen</b>','<b>geteilt durch</b> π','die <b>Wurzel ziehen</b>'],
+ kann:['Ich kann aus dem Flächeninhalt den Radius berechnen.','Ich kann aus dem Flächeninhalt den Durchmesser berechnen.'],
+ erk:`<p>Jetzt kennst du die <b>Fläche</b> und suchst den <b>Radius</b>. Du rechnest wieder rückwärts – Schritt für Schritt:</p>
+ <svg viewBox="0 0 560 120"><g font-size="22" text-anchor="middle">
+ <rect x="5" y="30" width="90" height="56" rx="12" fill="#fdeed8" stroke="#e8890c" stroke-width="3"/><text x="50" y="66">A</text>
+ <rect x="185" y="30" width="90" height="56" rx="12" fill="#e3eefa" stroke="#2a73b8" stroke-width="3"/><text x="230" y="66">r²</text>
+ <rect x="365" y="30" width="90" height="56" rx="12" fill="#e3f3ea" stroke="#00975a" stroke-width="3"/><text x="410" y="66">r</text>
+ <text x="140" y="50" fill="#2a73b8">: π</text><path d="M100 60 L178 60" stroke="#2a73b8" stroke-width="3"/>
+ <text x="320" y="50" fill="#00693e">√</text><path d="M280 60 L358 60" stroke="#00975a" stroke-width="3"/>
+ <text x="510" y="50" fill="#555" font-size="18">· 2 → d</text><path d="M460 60 L550 60" stroke="#999" stroke-width="3"/></g></svg>
+ <div class="box blue">1. Setze A in die Formel <b>A = r² · π</b> ein.<br>2. Teile durch π → du bekommst <b>r²</b>.<br>3. Ziehe die <b>Wurzel</b> → du bekommst <b>r</b>.<br>4. Falls gefragt: d = 2 · r</div>`,
+ merk:`<h3>Radius und Durchmesser aus dem Flächeninhalt berechnen</h3>
+ <p>Setze die gegebenen Größen in die Formel A = r² · π ein und rechne mit der Gleichung weiter.</p>
+ <p><b>Beispiel:</b> Ein runder Tisch hat eine Tischfläche von 2,1 m². Wie groß ist sein Radius?</p>
+ <p>gegeben: A = 2,1 m²<br>gesucht: r<br>A = r² · π<br>2,1 = r² · 3,14 &nbsp; | : 3,14<br>0,669 ≈ r² &nbsp; | √<br>0,82 ≈ r<br>Antwort: Der Tisch hat einen Radius von 0,82 m.</p>
+ <p>Durchmesser: <span class="f">d = 2 · r</span> = 2 · 0,82 m = 1,64 m</p>`,
+ check:[wz(9),T('Berechne: <b>31,4 : 3,14</b>',10,'',['Wie oft passt 3,14 in 31,4?'],'31,4 : 3,14 = 10'),aR(4,'cm')],
+ ueb:{1:[rA(314,'cm'),rA(78.5,'cm'),rA(12.56,'m'),rA(28.26,'m'),dA(314,'cm')],
+  2:[rA(30,'m','Ein runder Sandkasten soll mindestens <b>30 m²</b> Sandfläche haben. Wie groß muss der Radius sein?'),rA(200,'m'),rA(88,'cm'),dA(2.1,'m','Ein runder Tisch hat eine Tischfläche von <b>2,1 m²</b>. Wie groß ist sein Durchmesser?')],
+  3:[T('Im Stadtpark werden <b>1125</b> Krokuszwiebeln gesteckt, <b>50</b> Stück pro m². Für wie viele m² reichen sie?',22.5,'m²',['Wie oft passt 50 in 1125?'],'1125 : 50 = 22,5 m²'),
+   dA(22.5,'m','Das runde Beet soll <b>22,5 m²</b> groß sein. Welchen Durchmesser hat es?'),
+   T('Eine Klasse mit 29 Kindern fährt ins Zeltlager. Jedes Kind braucht etwa 2,5 m² Platz. Wie viel m² braucht ihr insgesamt?',72.5,'m²',['29 · 2,5'],'29 · 2,5 m² = 72,5 m²'),
+   dA(72.5,'m','Ein großes Rundzelt soll <b>72,5 m²</b> haben. Welchen Durchmesser braucht es mindestens?'),
+   rA(1.56,'km')]},
+ buchA:{1:'S. 32 Nr. 3 a, b',2:'S. 32 Nr. 2, 3; S. 33 Nr. 5',3:'S. 33 Nr. 4, 6'},
+ heftbild:null},
+
+{t:'Flächeninhalt zusammengesetzter Figuren',runden:true,std:3,ln:'gross',buch:'S. 34/35',
+ wort:['die <b>Teilfläche</b>','<b>zerlegen</b>','<b>addieren</b> (+)','<b>subtrahieren</b> (−)','der <b>Kreisring</b>','der <b>Halbkreis</b>','der <b>Viertelkreis</b>'],
+ kann:['Ich kann zusammengesetzte Figuren in Teilflächen zerlegen.','Ich kann Halbkreis- und Viertelkreisflächen berechnen.','Ich kann Teilflächen addieren oder abziehen.'],
+ erk:`<p>Zerlege die Figur in Teile, die du kennst: <b>Rechteck, Dreieck, Kreis, Halbkreis, Viertelkreis</b>.</p>
+ <svg viewBox="0 0 520 220"><rect x="120" y="70" width="240" height="120" fill="#e3eefa" stroke="#2a73b8" stroke-width="4"/>
+ <path d="M120 70 A72 72 0 0 1 264 70 Z" fill="#fdeed8" stroke="#e8890c" stroke-width="4"/>
+ <path d="M360 190 L360 142 A48 48 0 0 0 312 190 Z" fill="#fde8e8" stroke="#c62828" stroke-width="3" stroke-dasharray="6 4"/>
+ <text x="240" y="135" text-anchor="middle" font-size="18" fill="#2a73b8">Rechteck</text><text x="192" y="55" text-anchor="middle" font-size="16" fill="#a35d00">Halbkreis</text>
+ <text x="370" y="180" font-size="16" fill="#c62828">Viertelkreis</text><text x="370" y="200" font-size="16" fill="#c62828">wird abgezogen</text>
+ <text x="10" y="120" font-size="17">Halbkreis:</text><text x="10" y="142" font-size="17">A : 2</text></svg>
+ <div class="box blue">Halbkreis: <b>r · r · π : 2</b> &nbsp;&nbsp; Viertelkreis: <b>r · r · π : 4</b><br>Teile, die <b>dazukommen</b>, addierst du. Teile, die <b>fehlen</b> (Loch, Aussparung), ziehst du ab.</div>`,
+ merk:`<h3>Flächeninhalt zusammengesetzter Figuren</h3>
+ 
+ <p><b>So gehst du vor:</b><br>1. Zerlege die Figur in Teilflächen (Rechteck, Kreis, Halbkreis, Viertelkreis …).<br>2. Berechne jede Teilfläche einzeln.<br>3. Addiere die Teilflächen oder ziehe sie ab.</p>
+ <p>Halbkreis: <span class="f">A = r · r · π : 2</span><br>Viertelkreis: <span class="f">A = r · r · π : 4</span></p>
+ <div class="hb"><p style="margin:0 0 4px"><b>🖼️ Heftbild 4 einkleben und so beschriften:</b></p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" font-family="Century Gothic, Avenir Next, Arial, sans-serif"><rect width="100%" height="100%" fill="#fff"/><rect x="150" y="170" width="360" height="180" fill="#e3eefa" stroke="#000" stroke-width="4"/>
+<path d="M150 170 A108 108 0 0 1 366 170 Z" fill="#fdeed8" stroke="#000" stroke-width="4"/>
+<path d="M510 350 L510 278 A72 72 0 0 0 438 350 Z" fill="#fff" stroke="#000" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="258" y="198" text-anchor="middle" font-size="22">3,6 m</text>
+<text x="330" y="386" text-anchor="middle" font-size="22">6,0 m</text><text x="88" y="268" font-size="22">3,0 m</text><text x="520" y="322" font-size="22">1,2 m</text>
+<line x1="258" y1="116" x2="660" y2="80" stroke="#000" stroke-width="2"/><circle cx="258" cy="116" r="5" fill="#000"/><line x1="660" y1="80" x2="890" y2="80" stroke="#000" stroke-width="2"/><text x="664" y="73" font-size="22" fill="#1f5fa8" font-weight="bold">Halbkreis</text>
+<line x1="370" y1="260" x2="660" y2="250" stroke="#000" stroke-width="2"/><circle cx="370" cy="260" r="5" fill="#000"/><line x1="660" y1="250" x2="890" y2="250" stroke="#000" stroke-width="2"/><text x="664" y="243" font-size="22" fill="#1f5fa8" font-weight="bold">Rechteck</text>
+<line x1="486" y1="326" x2="660" y2="400" stroke="#000" stroke-width="2"/><circle cx="486" cy="326" r="5" fill="#000"/><line x1="660" y1="400" x2="890" y2="400" stroke="#000" stroke-width="2"/><text x="664" y="393" font-size="22" fill="#1f5fa8" font-weight="bold">Viertelkreis (−)</text>
+<text x="20" y="500" font-size="24">A = <tspan fill="#1f5fa8" font-weight="bold">5,09 m²</tspan> + <tspan fill="#1f5fa8" font-weight="bold">18 m²</tspan> − <tspan fill="#1f5fa8" font-weight="bold">1,13 m²</tspan> = <tspan fill="#1f5fa8" font-weight="bold">21,96 m²</tspan></text></svg></div><p><b>Beispiel:</b> Terrasse<br>Halbkreis: A = 1,8 m · 1,8 m · 3,14 : 2 ≈ 5,09 m²<br>Rechteck: A = 6 m · 3 m = 18 m²<br>Viertelkreis: A = 1,2 m · 1,2 m · 3,14 : 4 ≈ 1,13 m²<br>Gesamt: 5,09 m² + 18 m² − 1,13 m² = 21,96 m²<br>Antwort: Die Terrasse hat ungefähr 22 m².</p>`,
+ check:[aR(4,'cm'),T('Ein ganzer Kreis hat A = 50,24 cm². Wie groß ist ein <b>Halbkreis</b> davon?',25.12,'cm²',['Halb = geteilt durch 2'],'50,24 cm² : 2 = 25,12 cm²'),
+  T('Ein Rechteck ist 6 m lang und 3 m breit. Wie groß ist A?',18,'m²',['A = a · b'],'A = 6 m · 3 m = 18 m²')],
+ ueb:{1:[T('Ein Halbkreis hat r = 4 cm. Berechne seinen Flächeninhalt.',25.12,'cm²',['Ganzer Kreis: A = r · r · π','Dann: : 2'],'4 · 4 · 3,14 = 50,24 cm²; : 2 = 25,12 cm²'),
+   T('Ein Viertelkreis hat r = 2 cm. Berechne seinen Flächeninhalt.',3.14,'cm²',['Ganzer Kreis: A = r · r · π','Dann: : 4'],'2 · 2 · 3,14 = 12,56 cm²; : 4 = 3,14 cm²'),
+   T('Ein Quadrat mit a = 4 cm hat an einer Seite einen Halbkreis (d = 4 cm). Berechne die ganze Fläche.',22.28,'cm²',['Quadrat + Halbkreis','Halbkreis: r = 2 cm → 2 · 2 · 3,14 : 2'],'Quadrat: 16 cm²<br>Halbkreis: 2 · 2 · 3,14 : 2 = 6,28 cm²<br>A = 22,28 cm²'),
+   T('Ein Kreisring: großer Kreis r = 5 cm, kleiner Kreis (Loch) r = 3 cm. Wie groß ist die Ringfläche?',50.24,'cm²',['Großer Kreis minus kleiner Kreis.','5 · 5 · 3,14 und 3 · 3 · 3,14'],'78,5 cm² − 28,26 cm² = 50,24 cm²')],
+  2:[T('Ein Tor ist 2,60 m breit und 3,20 m hoch. Oben ist es ein Halbkreis (r = 1,30 m). Wie groß ist die Torfläche?',7.59,'m²',['Skizze! Unten ein Rechteck, oben ein Halbkreis.','Das Rechteck ist nur 3,20 m − 1,30 m = 1,90 m hoch.','Rechteck: 2,60 · 1,90 – Halbkreis: 1,30 · 1,30 · 3,14 : 2'],'Rechteck: 2,60 m · 1,90 m = 4,94 m²<br>Halbkreis: 1,30 · 1,30 · 3,14 : 2 ≈ 2,65 m²<br>A ≈ 7,59 m²'),
+   T('Eine Dose Farbe reicht für 4 m². Wie viele Dosen braucht man für das Tor (7,59 m²)?',2,'Dosen',['Wie oft passt 4 in 7,59? Man kann nur ganze Dosen kaufen!'],'7,59 : 4 ≈ 1,9 → 2 Dosen'),
+   T('Ein Rechteck (5 m × 4 m) hat an der 4-m-Seite einen Halbkreis (r = 2 m). Berechne die ganze Fläche.',26.28,'m²',['Rechteck + Halbkreis'],'20 m² + 2 · 2 · 3,14 : 2 = 20 m² + 6,28 m² = 26,28 m²'),
+   T('Ein Kreisring: außen d = 2,40 m, innen d = 1,20 m. Wie groß ist die Ringfläche?',3.39,'m²',['Achtung: Radius! Außen r = 1,20 m, innen r = 0,60 m.','Großer Kreis minus kleiner Kreis.'],'1,2 · 1,2 · 3,14 = 4,5216 m²<br>0,6 · 0,6 · 3,14 = 1,1304 m²<br>A ≈ 3,39 m²')],
+  3:[T('Hannas Trampolin hat d = 3,05 m. Die Randabdeckung ist ringsum 20 cm breit. Wie groß ist die Sprungfläche?',5.51,'m²',['Skizze! Der Rand ist links <u>und</u> rechts.','Durchmesser der Sprungfläche: 3,05 m − 0,40 m','Dann r = d : 2 und A = r · r · π'],'d = 3,05 m − 0,40 m = 2,65 m → r = 1,325 m<br>A = 1,325 · 1,325 · 3,14 ≈ 5,51 m²'),
+   T('Ein quadratisches Blech (10 cm × 10 cm) wiegt 89 g. Es werden 36 Löcher mit d = 10 mm gebohrt. Wie viel wiegt das Blech danach?',63.85,'g',['Rechne in cm: d = 1 cm, r = 0,5 cm.','Fläche aller Löcher: 36 · 0,5 · 0,5 · 3,14','Welcher Anteil der 100 cm² bleibt übrig? So viel vom Gewicht bleibt auch übrig.'],'Löcher: 36 · 0,785 cm² = 28,26 cm²<br>Rest: 100 cm² − 28,26 cm² = 71,74 cm²<br>89 g · 0,7174 ≈ 63,85 g'),
+   T('Ein Kreis mit r = 50 cm liegt genau in einem Quadrat mit 1 m × 1 m. Wie viel <b>Prozent</b> des Quadrats bedeckt der Kreis?',78.5,'%',['Rechne alles in cm: Quadrat = 100 cm · 100 cm.','Kreis: 50 · 50 · 3,14','Prozentsatz: ps = Pw / G · 100'],'G = 10 000 cm²; Pw = 7850 cm²<br>ps = 7850 / 10 000 · 100 = 78,5 %'),
+   T('Familie Huber plant einen dreieckigen Sitzplatz (g = 5 m, h = 5 m). Ein runder Sitzplatz soll gleich groß sein. Welchen Durchmesser hat er?',4,'m',['Dreieck: A = g · h : 2','Dann rückwärts: r² = A : π, Wurzel, d = 2 · r'],'A = 12,5 m²<br>r² = 12,5 : 3,14 ≈ 3,981 → r ≈ 2,00 m<br>d ≈ 4 m')]},
+ buchA:{1:'S. 35 Nr. 4 a',2:'S. 34 Nr. 1; S. 35 Nr. 4, 5',3:'S. 35 Nr. 6; S. 36 Nr. 4, 5; S. 37 Nr. 9, 10'},
+ heftbild:'Heftbild 4: Zusammengesetzte Fläche'}
+];
+
+/* ===== Seiten ===== */
+const app=document.getElementById('app');
+let S={};
+function go(h){location.hash=h}
+window.addEventListener('hashchange',route);
+function route(){const h=location.hash.slice(1)||'start';window.scrollTo(0,0);
+ if(h==='kopf')return kopf();if(h==='hilfe')return hilfe();
+ const m=h.match(/^b(\d)$/);if(m&&BS[m[1]-1])return baustein(+m[1]);start();}
+
+function start(){
+ let html=`<h1>Umfang und Flächeninhalt des Kreises</h1>
+ <p>Willkommen im Lernbüro! Du arbeitest in deinem eigenen Tempo. Dein <b>Laufzettel</b> zeigt dir, wo du stehst.</p>
+ <div class="card"><h3 style="margin-top:0">So arbeitest du in jedem Baustein</h3>
+ <p>1️⃣ <b>Check:</b> Löse 3 kurze Aufgaben. Du erfährst, mit welchem Niveau du startest.<br>
+ 2️⃣ <b>Erklärung:</b> Lies und probiere aus.<br>
+ 3️⃣ <b>Merkheft:</b> Schreibe den Hefteintrag auf ein Blockblatt (Register <b>Mathe Merkheft</b>).<br>
+ 4️⃣ <b>Üben:</b> Starte mit deinem Niveau ★ / ★★ / ★★★ und steigere dich. Rechnungen auf ein Blockblatt (Register <b>Mathe Übung</b>).<br>
+ 5️⃣ <b>Fertig?</b> Prüfe dich selbst und trage alles auf dem Laufzettel ein.</p>
+ <p>🛟 Du kommst nicht weiter? Nutze die <b>Hilfen</b> bei jeder Aufgabe, die <b>Hilfestation</b> oder frage eine <b>Expertin / einen Experten</b>.</p></div>
+ <h2>Die Bausteine</h2><div class="grid">`;
+ BS.forEach((b,i)=>{html+=`<a class="bcard" href="#b${i+1}"><span class="nr">${i+1}</span><span class="t">${b.t}</span><div class="m">📖 Buch ${b.buch} · ca. ${b.std} Stunden</div></a>`;
+  if(b.ln)html+=`<div class="ln ${b.ln}"><span class="ic">${b.ln==='klein'?'✏️':'📝'}</span><div>🗣️ Lerngespräch bei Frau Gsell<br>dann: ${b.ln==='klein'?'kleiner':'großer'} Leistungsnachweis</div></div>`;});
+ html+=`</div><p style="margin-top:30px"><button class="btn small sec" onclick="resetAll(this)">🔄 Neu starten (alle Eingaben löschen – für das nächste Kind)</button></p>`;app.innerHTML=html;}
+
+function hilfe(){
+ app.innerHTML=`<h1>🛟 Hilfe</h1>
+ <div class="card"><h3 style="margin-top:0">Wenn du nicht weiterkommst – in dieser Reihenfolge:</h3>
+ <p>1. <b>Selbst:</b> Lies den Hefteintrag im Merkheft noch einmal. Schau dir das Beispiel an.<br>
+ 2. <b>Hilfen in der Aufgabe:</b> Tippe auf „💡 Hilfe“. Es gibt bis zu 3 Hilfen – nimm immer nur so viele, wie du brauchst.<br>
+ 3. <b>Hilfestation:</b> Im Baustein gibt es den Schritt „Hilfestation“ mit Hilfekarten. Im Klassenzimmer liegen die Hilfekarten auch auf dem Hilfetisch.<br>
+ 4. <b>Expertin / Experte:</b> An der Expertenwand stehen die Namen von Kindern, die den Baustein schon fertig haben. Frag sie!<br>
+ 5. <b>Frau Gsell:</b> Erst wenn 1 bis 4 nicht geholfen haben.</p></div>
+ <div class="card"><h3 style="margin-top:0">Regeln für Expertinnen und Experten</h3>
+ <p>✅ Ich frage: „Was hast du schon gerechnet?“<br>✅ Ich gebe Tipps: „Schau mal, was ist gegeben?“ „Welche Formel brauchst du?“<br>✅ Ich zeige auf den Hefteintrag.<br>❌ Ich sage nicht das Ergebnis.<br>❌ Ich rechne nicht für das andere Kind.</p></div>
+ <a class="btn" href="#start">Zur Übersicht</a>`;}
+
+/* ===== Zwischenspeicher: bleibt erhalten beim Wechseln der Schritte/Bausteine und beim Neuladen; gelöscht, wenn der Tab geschlossen wird ===== */
+const SKEY='kreisLernbuero';let STORE={};
+try{STORE=JSON.parse(sessionStorage.getItem(SKEY)||'{}')||{};}catch(e){STORE={};}
+function save(){if(!S||!S.n)return;const c=Object.assign({},S);delete c.b;STORE[S.n]=c;try{sessionStorage.setItem(SKEY,JSON.stringify(STORE));}catch(e){}}
+function resetAll(btn){if(btn.dataset.sure!=='1'){btn.dataset.sure='1';btn.textContent='Wirklich alles löschen? Nochmal tippen';return;}
+ STORE={};try{sessionStorage.removeItem(SKEY);}catch(e){}btn.dataset.sure='';btn.textContent='✓ Gelöscht';}
+function baustein(n){const b=BS[n-1];S=Object.assign({step:0,lvl:null,rec:null,res:{},cres:{},inp:{},hints:{},tries:{},mcw:{}},STORE[n]||{});S.n=n;S.b=b;
+ app.innerHTML=`<p><a href="#start">← Übersicht</a></p><h1>Baustein ${n}: ${b.t}</h1>
+ <p><small class="m">📖 Buch ${b.buch} · ca. ${b.std} Stunden</small></p>
+ <div class="steps" id="steps"></div><div id="cont"></div>`;
+ drawStep();}
+const STEPS=['1 Check','2 Erklärung','3 Merkheft','4 Üben','🛟 Hilfestation','5 Fertig?'];
+function drawStep(){
+ document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<button class="${i===S.step?'on':''}" onclick="setStep(${i})">${s}</button>`).join('');
+ const c=document.getElementById('cont'),b=S.b;let h='';
+ if(S.step===0){h=`<h2>Check: Was kannst du schon?</h2>${b.ohneTR?'<div class="ln klein" style="margin:8px 0"><span class="ic">🚫</span><div>Ohne Taschenrechner! Rechne im Kopf oder auf deinem Blatt.</div></div>':''}<div class="hint">Jede Aufgabe kannst du nur <b>einmal</b> prüfen – <b>die erste Antwort zählt!</b><br>Du startest bei ★★★. Bei jeder falschen Antwort geht dein Niveau eine Stufe runter.</div><div class="clvl" id="clvl"></div>`+
+  b.check.map((t,i)=>taskHTML(t,'c'+i,i+1,true)).join('')+`<div id="checkres"></div>`;}
+ if(S.step===1){h=`<h2>Erklärung</h2>${b.erk}<h3>Wortspeicher</h3><div class="wort">${b.wort.map(w=>`<span>${w}</span>`).join('')}</div><p><button class="btn" onclick="setStep(2)">Weiter zum Merkheft →</button></p>`;}
+ if(S.step===2){h=`<h2>Hefteintrag</h2><div class="hint">✍️ Schreibe den Hefteintrag sauber auf ein Blockblatt. Schreibe das <b>Datum an den Rand</b>. Überschrift unterstreichen! Abheften im Register <b>Mathe Merkheft</b>.${b.heftbild?`<br>🖼️ Hole dir bei Frau Gsell das <b>${b.heftbild}</b> zum Einkleben.`:''}</div><div class="merk"><div class="datum">Datum: ________</div>${b.merk}</div>
+  <p>✅ Fertig? Hake „Merkheft“ auf deinem Laufzettel ab.</p><button class="btn" onclick="setStep(3)">Weiter zum Üben →</button>`;}
+ if(S.step===3){const lv=S.lvl||S.rec||1;S.lvl=lv;
+  h=`<h2>Übung – Baustein ${S.n}: ${b.t}</h2><div class="hint">✍️ Schreibe als Überschrift auf dein Blockblatt: <b>Übung – Baustein ${S.n}: ${b.t}</b>. Schreibe das <b>Datum an den Rand</b>.<br>Rechne immer so: <b>gegeben – gesucht – Formel – Rechnung – Antwortsatz</b>. Abheften im Register <b>Mathe Übung</b>.${b.runden?'<br>🔢 <b>Runde deine Ergebnisse auf zwei Stellen nach dem Komma.</b>':''}</div>
+  <div class="lv">${[1,2,3].map(l=>`<button class="${l===lv?'on':''}" onclick="setLvl(${l})">${'★'.repeat(l)}${S.rec===l?'<span class="rec">dein Start</span>':''}</button>`).join('')}</div>
+  <div class="progress"><div id="pbar" style="width:0"></div></div><p id="ptxt"><small class="m"></small></p>`+
+  b.ueb[lv].map((t,i)=>taskHTML(t,'u'+lv+'_'+i,i+1)).join('')+
+  `<div class="box green">📖 <b>Weitere Aufgaben im Buch (${'★'.repeat(lv)}):</b> ${b.buchA[lv]}<br><small class="m">Die Lösungen liegen bei Frau Gsell am Pult zur Kontrolle.</small></div><div id="lvdone"></div>`;}
+ if(S.step===4){h=hilfestation(b);}
+ if(S.step===5){h=`<h2>Fertig? Prüfe dich selbst!</h2><div class="card">`+b.kann.map(k=>`<p>☐ ${k}</p>`).join('')+`</div>
+  <p>Trage auf deinem <b>Laufzettel</b> ein, wie sicher du dich fühlst: 😊 😐 ☹️</p>`+
+  (b.ln?`<div class="ln ${b.ln}" style="font-size:22px"><span class="ic">🗣️</span><div>STOPP! Komm zu <b>Frau Gsell</b>.<br>Wir führen ein kurzes <b>Lerngespräch</b>. In der <b>nächsten Stunde</b> schreibst du den <b>${b.ln==='klein'?'kleinen':'großen'} Leistungsnachweis</b>.</div></div>
+  <p>Bis dahin: Wiederhole deine Hefteinträge und rechne Aufgaben aus „Übe weiter“ (Buch ${b.ln==='klein'?'S. 26/27':'S. 36/37'}).</p>`:'')+
+  (S.n<BS.length?`<a class="btn" href="#b${S.n+1}">Weiter zu Baustein ${S.n+1} →</a>`:`<p class="big">🎉 Du hast alle Bausteine geschafft!</p>`)+
+  `<p><small class="m">Wenn du fertig bist, darfst du dich an der <b>Expertenwand</b> als Expertin / Experte für Baustein ${S.n} eintragen.</small></p>`;}
+ c.innerHTML=h;
+ if(S.step===1){if(S.n===2){initRoll();slU(4)}if(S.n===5)slQ(5);if(S.n===6)slA(1);}
+ if(S.step===3){restoreUeb();prog();}
+ if(S.step===0)drawCheckState();
+ save();}
+function setStep(i){S.step=i;drawStep();window.scrollTo(0,0)}
+function setLvl(l){S.lvl=l;drawStep()}
+function restoreUeb(){const lv=S.lvl;S.b.ueb[lv].forEach((t,i)=>{const id='u'+lv+'_'+i;
+  const inp=document.getElementById(id+'_i');if(inp&&S.inp[id]!=null)inp.value=S.inp[id];
+  for(let k=0;k<(S.hints[id]||0);k++)showHint(id);
+  (S.mcw[id]||[]).forEach(j=>{const bt=document.getElementById(id+'_m'+j);if(bt)bt.classList.add('wrong');});
+  if(S.res[id]){if(t.mc){const bt=document.getElementById(id+'_m'+t.a);if(bt)bt.classList.add('right');}good(id,t,true);}
+  else if(S.tries[id]){const fb=document.getElementById(id+'_f');fb.className='fb bad';fb.innerHTML=S.tries[id]>=2?'Noch nicht richtig. Hol dir eine 💡 Hilfe oder geh zur 🛟 Hilfestation.':'Noch nicht richtig. Prüfe deine Rechnung und versuche es noch einmal.';}});}
+
+function hilfestation(b){
+ const ex=b.ueb[1][0];
+ return `<h2>🛟 Hilfestation</h2><p>Öffne nur die Karte, die du gerade brauchst.</p>
+ <details class="hk"><summary>🟦 Karte 1: Was bedeuten die Wörter?</summary><div class="in"><div class="wort">${b.wort.map(w=>`<span>${w}</span>`).join('')}</div></div></details>
+ <details class="hk"><summary>🟩 Karte 2: Welche Formel brauche ich?</summary><div class="in">${formelKarte(S.n)}</div></details>
+ <details class="hk"><summary>🟧 Karte 3: So gehe ich Schritt für Schritt vor</summary><div class="in"><p>1. Lies die Aufgabe zweimal. Unterstreiche die Zahlen.<br>2. Schreibe auf: <b>gegeben</b> … <b>gesucht</b> …<br>3. Mache eine <b>Skizze</b> und trage die Zahlen ein.<br>4. Suche die passende <b>Formel</b> (Karte 2).<br>5. Setze die Zahlen ein und rechne. Mache vorher einen <b>Überschlag</b>.<br>6. Prüfe: Passt die <b>Einheit</b>? Ist das Ergebnis sinnvoll?<br>7. Schreibe einen <b>Antwortsatz</b>.</p></div></details>
+ <details class="hk"><summary>🟪 Karte 4: Musteraufgabe ansehen</summary><div class="in"><p>Schau dir das <b>Beispiel im Hefteintrag</b> an. Es ist genauso aufgebaut wie deine Aufgaben – nur mit anderen Zahlen.</p><button class="btn small sec" onclick="setStep(2)">Zum Hefteintrag</button></div></details>
+ <details class="hk"><summary>🟥 Karte 5: Typische Fehler</summary><div class="in">${fehlerKarte(S.n)}</div></details>
+ <details class="hk"><summary>👥 Karte 6: Frag eine Expertin / einen Experten</summary><div class="in"><p>Schau an die <b>Expertenwand</b>: Wer hat Baustein ${S.n} schon geschafft? Frag dieses Kind. Experten geben dir Tipps – aber nicht die Lösung!</p></div></details>`;}
+function formelKarte(n){return({1:'Rechteck: U = 2 · a + 2 · b; A = a · b<br>Quadrat: U = 4 · a; A = a · a<br>Dreieck: A = g · h : 2',
+ 2:'d = 2 · r<br><b>U = d · π</b> (π ≈ 3,14)',3:'<b>d = U : π</b><br>r = d : 2',4:'Halbkreisbogen: <b>d · π : 2</b><br>Viertelkreisbogen: <b>d · π : 4</b><br>Dann alle Teile addieren.',
+ 5:'a² = a · a<br>√ ist die Umkehrung: √(a²) = a',6:'r = d : 2<br><b>A = r · r · π</b>',7:'A = r² · π<br>r² = A : π<br>r = √(r²)<br>d = 2 · r',8:'Halbkreis: <b>r · r · π : 2</b><br>Viertelkreis: <b>r · r · π : 4</b><br>Teilflächen addieren oder abziehen.'})[n];}
+function fehlerKarte(n){return({1:'❌ Umfang und Fläche verwechselt? Umfang = Rand (cm), Fläche = innen (cm²).<br>❌ Bei Flächeneinheiten mit 10 statt 100 umgerechnet?',
+ 2:'❌ Radius statt Durchmesser eingesetzt? Prüfe: Ist r oder d gegeben?<br>❌ Nicht gerundet? Runde auf 2 Stellen nach dem Komma.',3:'❌ Mal π statt geteilt durch π gerechnet? Dein Ergebnis muss <b>kleiner</b> sein als der Umfang!<br>❌ Radius gesucht, aber Durchmesser angegeben? Am Ende noch : 2.',
+ 4:'❌ Die innere (gestrichelte) Linie mitgezählt? Sie gehört nicht zum Rand.<br>❌ Beim Halbkreis vergessen, durch 2 zu teilen?',5:'❌ 6² = 12 gerechnet? Hoch 2 heißt <b>mal sich selbst</b>, nicht mal 2!<br>❌ 0,5² = 2,5? Richtig: 0,5 · 0,5 = 0,25.',
+ 6:'❌ Mit dem Durchmesser statt mit dem Radius gerechnet? Zuerst r = d : 2!<br>❌ Einheit vergessen? Fläche hat immer ² (cm², m²).',7:'❌ Wurzel vergessen? r² ist noch nicht r!<br>❌ Durchmesser gesucht? Am Ende noch · 2.',8:'❌ Halbkreis nicht durch 2 geteilt?<br>❌ Ein Loch addiert statt abgezogen?<br>❌ Radius und Durchmesser verwechselt?'})[n];}
+
+/* ===== Aufgaben ===== */
+function taskHTML(t,id,nr,check){
+ let inp;
+ if(t.mc)inp=`<div class="mc">${t.mc.map((o,i)=>`<button onclick="mc('${id}',${i})" id="${id}_m${i}">${o}</button>`).join('')}</div>`;
+ else inp=`<div class="row"><input class="ans" id="${id}_i" inputmode="decimal" autocomplete="off" placeholder="Ergebnis" oninput="S.inp['${id}']=this.value;save()" onkeydown="if(event.key==='Enter')${check?'chkC':'chk'}('${id}')"><span class="unit">${t.e||''}</span><button class="btn small" id="${id}_b" onclick="${check?'chkC':'chk'}('${id}')">Prüfen</button></div>`;
+ return `<div class="task" id="${id}"><div class="q"><span class="qn">${nr}</span>${t.q}</div>${inp}<div class="fb" id="${id}_f"></div>
+ ${check?'':`<div class="row" style="margin-top:6px"><button class="btn small help" id="${id}_hb" onclick="hint('${id}')">💡 Hilfe</button></div><div id="${id}_h"></div>`}<div id="${id}_s"></div></div>`;}
+function getT(id){if(id[0]==='c')return S.b.check[+id.slice(1)];const [l,i]=id.slice(1).split('_');return S.b.ueb[l][i];}
+function parse(s){s=String(s).trim().replace(/\s/g,'').replace(/[a-zA-ZäöüÄÖÜ²³€%]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return s===''?NaN:Number(s);}
+function isOk(t,v){const tol=t.tol!=null?t.tol:Math.max(0.011,Math.abs(t.a)*0.004);return Math.abs(v-t.a)<=tol;}
+function chk(id){const t=getT(id),v=parse(document.getElementById(id+'_i').value),fb=document.getElementById(id+'_f');
+ if(isNaN(v)){fb.className='fb bad';fb.textContent='Gib eine Zahl ein.';return;}
+ S.inp[id]=document.getElementById(id+'_i').value;
+ if(isOk(t,v))good(id,t);else{S.tries[id]=(S.tries[id]||0)+1;save();fb.className='fb bad';
+  fb.innerHTML=S.tries[id]>=2?'Noch nicht richtig. Hol dir eine 💡 Hilfe oder geh zur 🛟 Hilfestation.':'Noch nicht richtig. Prüfe deine Rechnung und versuche es noch einmal.';}}
+function mc(id,i){const t=getT(id),bt=document.getElementById(id+'_m'+i),fb=document.getElementById(id+'_f');
+ if(i===t.a){bt.classList.add('right');good(id,t);}else{bt.classList.add('wrong');S.mcw[id]=(S.mcw[id]||[]).concat(i);save();fb.className='fb bad';fb.textContent='Das stimmt nicht. Überlege noch einmal.';}}
+function good(id,t,restoring){const el=document.getElementById(id);if(el.classList.contains('ok'))return;el.classList.add('ok');S.res[id]=true;if(!restoring)save();
+ const fb=document.getElementById(id+'_f');fb.className='fb good';fb.textContent='✓ Richtig! Super!';
+ if(t.l&&id[0]!=='c')document.getElementById(id+'_s').innerHTML=`<div class="sol"><b>Vergleiche mit deinem Lösungsweg:</b><br>${t.l}</div>`;
+ const hb=document.getElementById(id+'_hb');if(hb)hb.style.display='none';
+ if(id[0]==='u'&&!restoring)prog();}
+function hint(id){const t=getT(id),hs=t.h||[];if((S.hints[id]||0)<hs.length){S.hints[id]=(S.hints[id]||0)+1;save();}showHint(id);}
+function showHint(id){const t=getT(id),hs=t.h||[],box=document.getElementById(id+'_h');const k=box.children.length;
+ if(k<hs.length)box.insertAdjacentHTML('beforeend',`<div class="tip"><b>Hilfe ${k+1}:</b> ${hs[k]}</div>`);
+ if(box.children.length>=hs.length){const hb=document.getElementById(id+'_hb');hb.textContent='🛟 Keine Hilfe mehr – geh zur Hilfestation';hb.onclick=()=>setStep(4);}}
+function chkC(id){if(S.cres[id])return;const t=getT(id),inp=document.getElementById(id+'_i'),v=parse(inp.value),fb=document.getElementById(id+'_f');
+ if(isNaN(v)){fb.className='fb bad';fb.textContent='Gib eine Zahl ein.';return;}
+ S.cres[id]={ok:isOk(t,v),val:inp.value};drawCheckState();save();}
+function drawCheckState(){const b=S.b;let wrong=0,done=0;
+ b.check.forEach((t,i)=>{const id='c'+i,r=S.cres[id];if(!r)return;done++;if(!r.ok)wrong++;
+  const el=document.getElementById(id),inp=document.getElementById(id+'_i'),bt=document.getElementById(id+'_b'),fb=document.getElementById(id+'_f');
+  inp.value=r.val;inp.disabled=true;bt.style.display='none';el.classList.add('locked',r.ok?'ok':'wrongc');
+  fb.className='fb '+(r.ok?'good':'bad');fb.textContent=r.ok?'✓ Richtig!':'✗ Leider falsch. Dein Niveau geht eine Stufe runter.';});
+ const lv=Math.max(1,3-wrong);document.getElementById('clvl').textContent='Dein Niveau: '+'★'.repeat(lv);
+ if(done===b.check.length){S.rec=lv;if(!S.lvlSet){S.lvl=lv;S.lvlSet=true;}
+  document.getElementById('checkres').innerHTML=`<div class="box ${lv===1?'blue':lv===2?'green':'pink'}"><p class="big">${done-wrong} von ${done} richtig → Du startest beim Üben mit ${'★'.repeat(lv)}</p>
+  <p>Trage dein Start-Niveau auf dem Laufzettel ein.</p><button class="btn" onclick="setStep(1)">Weiter zur Erklärung →</button></div>`;}}
+function prog(){const lv=S.lvl,arr=S.b.ueb[lv];const n=arr.filter((t,i)=>S.res['u'+lv+'_'+i]).length;
+ const pb=document.getElementById('pbar');if(!pb)return;pb.style.width=(100*n/arr.length)+'%';
+ document.getElementById('ptxt').innerHTML=`<small class="m">${n} von ${arr.length} Aufgaben richtig</small>`;
+ const d=document.getElementById('lvdone');
+ if(n===arr.length)d.innerHTML=`<div class="box green"><p class="big">🎉 Alle Aufgaben ${'★'.repeat(lv)} geschafft!</p>${lv<3?`<p>Hake ${'★'.repeat(lv)} auf dem Laufzettel ab. Traust du dich an ${'★'.repeat(lv+1)}?</p><button class="btn" onclick="setLvl(${lv+1});window.scrollTo(0,0)">Weiter mit ${'★'.repeat(lv+1)}</button>`:''}<button class="btn sec" onclick="setStep(5)">Zum Abschluss</button></div>`;}
+
+/* ===== Interaktive Erklärungen ===== */
+let rollT=null;
+function initRoll(){drawRoll(0)}
+function drawRoll(s){const R=60,x0=40,y=200,cx=x0+s,cy=y-R,th=s/R,px=cx-R*Math.sin(th),py=cy+R*Math.cos(th);
+ let t='';for(let k=0;k<=3;k++){const x=x0+2*R*k;t+=`<line x1="${x}" y1="${y-8}" x2="${x}" y2="${y+12}" stroke="#555" stroke-width="2"/>${k?`<text x="${x-R}" y="${y+28}" text-anchor="middle" font-size="16" fill="#555">d</text>`:''}`;}
+ document.getElementById('rollsvg').innerHTML=`<line x1="20" y1="${y}" x2="560" y2="${y}" stroke="#bbb" stroke-width="2"/>${t}
+ <line x1="${x0}" y1="${y}" x2="${x0+s}" y2="${y}" stroke="#2a73b8" stroke-width="7"/>
+ <circle cx="${cx}" cy="${cy}" r="${R}" fill="#e3eefa" stroke="#2a73b8" stroke-width="5"/>
+ <line x1="${cx-R*Math.cos(th)}" y1="${cy-R*Math.sin(th)}" x2="${cx+R*Math.cos(th)}" y2="${cy+R*Math.sin(th)}" stroke="#e8890c" stroke-width="3"/>
+ <circle cx="${px}" cy="${py}" r="7" fill="#c62828"/>
+ ${s>=2*Math.PI*R-0.5?`<text x="${x0+2*Math.PI*R}" y="${y-140+20}" text-anchor="middle" font-size="18" fill="#2a73b8">U ≈ 3,14 · d</text><line x1="${x0+2*Math.PI*R}" y1="${y-115}" x2="${x0+2*Math.PI*R}" y2="${y+12}" stroke="#2a73b8" stroke-dasharray="5 4"/>`:''}
+ <text x="${x0}" y="22" font-size="16" fill="#e8890c">orange = Durchmesser d</text>`;}
+function roll(){if(rollT)cancelAnimationFrame(rollT);const L=Math.PI*120;let st=null;
+ const step=ts=>{if(!st)st=ts;const p=Math.min(1,(ts-st)/3500);drawRoll(p*L);if(p<1)rollT=requestAnimationFrame(step);};rollT=requestAnimationFrame(step);}
+function slU(d){d=+d;document.getElementById('slu').innerHTML=`d = ${f(d)} cm → U = ${f(d)} · 3,14 = ${f(r2(d*P))} cm`;}
+function slQ(a){a=+a;const c=Math.min(26,220/a);let g='';for(let i=0;i<a;i++)for(let j=0;j<a;j++)g+=`<rect x="${10+j*c}" y="${10+i*c}" width="${c}" height="${c}" fill="#e3f3ea" stroke="#00975a"/>`;
+ document.getElementById('slq').innerHTML=`<svg viewBox="0 0 540 ${20+a*c}" style="max-width:540px">${g}<text x="${30+a*c}" y="${20+a*c/2}" font-size="24" font-weight="bold">${a}² = ${a} · ${a} = ${a*a}</text></svg>`;}
+function slA(k){const n=[4,8,16,32][+k],R=80,th=2*Math.PI/n,c=2*R*Math.sin(th/2),cx=95,cy=95;
+ document.getElementById('sla-n').innerHTML=`<b>${n} Stücke</b>`;let L='';
+ for(let i=0;i<n;i++){const a1=-Math.PI+i*th,a2=a1+th,col=i<n/2?'#fbd3a2':'#bfe5cf';
+  L+=`<path d="M${cx},${cy} L${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)} A${R},${R} 0 0 1 ${cx+R*Math.cos(a2)},${cy+R*Math.sin(a2)} Z" fill="${col}" stroke="#555" stroke-width="1"/>`;}
+ const x0=210,y0=20;let Rr='';
+ for(let i=0;i<n;i++){const k=Math.floor(i/2);let ax,ay,m;if(i%2===0){ax=x0+k*c+c/2;ay=y0;m=Math.PI/2;}else{ax=x0+k*c+c;ay=y0+R*Math.cos(th/2);m=-Math.PI/2;}
+  const a1=m-th/2,a2=m+th/2,col=i%2===0?'#fbd3a2':'#bfe5cf';
+  Rr+=`<path d="M${ax},${ay} L${ax+R*Math.cos(a1)},${ay+R*Math.sin(a1)} A${R},${R} 0 0 1 ${ax+R*Math.cos(a2)},${ay+R*Math.sin(a2)} Z" fill="${col}" stroke="#555" stroke-width="1"/>`;}
+ const W=n/2*c;
+ document.getElementById('slasvg').innerHTML=L+`<line x1="${cx}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="#c62828" stroke-width="3"/><text x="${cx+30}" y="${cy-6}" font-size="16" fill="#c62828">r</text>`+Rr+
+ `<line x1="${x0}" y1="${y0+R+18}" x2="${x0+W+c/2}" y2="${y0+R+18}" stroke="#2a73b8" stroke-width="2"/><text x="${x0+W/2}" y="${y0+R+40}" text-anchor="middle" font-size="16" fill="#2a73b8">halber Umfang = r · π</text>
+ <text x="${x0-22}" y="${y0+R/2+6}" font-size="16" fill="#c62828">r</text>`;}
+
+/* ===== Kopfrechnen ===== */
+let KR={};
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function genK(){const typ=rnd(0,6);let a,b;
+ switch(typ){case 0:a=rnd(3,12);b=rnd(3,12);return[`${a} · ${b}`,a*b];
+ case 1:a=rnd(12,89);b=rnd(12,89);return[`${a} + ${b}`,a+b];
+ case 2:a=rnd(50,150);b=rnd(12,49);return[`${a} − ${b}`,a-b];
+ case 3:b=rnd(3,9);a=b*rnd(3,12);return[`${a} : ${b}`,a/b];
+ case 4:a=rnd(2,15);return[`${a}²`,a*a];
+ case 5:a=rnd(11,99)/10;return[`${f(a)} · 10`,Math.round(a*100)/10];
+ default:a=rnd(2,40)*2;return[`Hälfte von ${a}`,a/2];}}
+function kopf(){KR={tasks:Array.from({length:10},genK),t:300,run:false};
+ app.innerHTML=`<p><a href="#start">← Übersicht</a></p><h1>🧠 Kopfrechnen zum Start</h1>
+ <p>10 Aufgaben – 5 Minuten. Rechne im Kopf! Schreibe die Ergebnisse auf dein Blockblatt oder tippe sie ein.</p>
+ <div class="timer" id="ktimer">5:00</div><p class="center"><button class="btn" id="kstart" onclick="kStart()">▶ Start</button></p><div id="ktasks"></div>`;}
+function kStart(){if(KR.run)return;KR.run=true;audioInit();document.getElementById('kstart').style.display='none';
+ document.getElementById('ktasks').innerHTML=KR.tasks.map((t,i)=>`<div class="task" id="k${i}"><div class="row"><span class="qn">${i+1}</span><span class="kr-task">${t[0]} =</span><input class="ans" id="k${i}_i" inputmode="decimal" autocomplete="off"></div><div class="fb" id="k${i}_f"></div></div>`).join('')+`<button class="btn" onclick="kEnd()">Fertig – auswerten</button><div id="kres"></div>`;
+ KR.iv=setInterval(()=>{KR.t--;const m=Math.floor(KR.t/60),s=KR.t%60;document.getElementById('ktimer').textContent=`${m}:${String(s).padStart(2,'0')}`;if(KR.t<=0)kEnd();},1000);}
+function kEnd(){if(!KR.run)return;KR.run=false;clearInterval(KR.iv);gong();let n=0;
+ KR.tasks.forEach((t,i)=>{const v=parse(document.getElementById('k'+i+'_i').value),ok=Math.abs(v-t[1])<1e-6,fb=document.getElementById('k'+i+'_f');if(ok)n++;
+  fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?'✓':`✗ richtig: ${f(t[1])}`;});
+ document.getElementById('kres').innerHTML=`<div class="box green"><p class="big">${n} von 10 richtig!</p><button class="btn" onclick="kopf()">Neue Runde</button> <a class="btn sec" href="#start">Zu den Bausteinen</a></div>`;}
+let AC=null;
+function audioInit(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){}}
+function gong(){if(!AC)return;try{const t=AC.currentTime;[196,392,588].forEach((fr,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=fr;
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5/(i+1),t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+3.5);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+3.6);});}catch(e){}}
+
+route();
+</script>
+</body>
+</html>
