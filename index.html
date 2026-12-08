@@ -80,6 +80,8 @@ input[type=range]{width:100%;height:36px}
 .clvl{font-size:24px;font-weight:700;color:#a35d00;background:var(--ol);border-radius:12px;padding:8px 14px;display:inline-block;margin:6px 0}
 .task.locked input{background:#f1f1f1}
 .task.wrongc{border-color:var(--r);background:var(--rl)}
+.btn.vid{background:#c4302b;font-size:17px;padding:10px 16px}
+.vids{display:flex;flex-wrap:wrap;gap:4px}
 .hk summary{background:var(--bl);padding:12px 16px;font-weight:700;cursor:pointer;font-size:20px;list-style:none}
 .hk summary::-webkit-details-marker{display:none}
 .hk .in{padding:12px 16px}
@@ -180,6 +182,7 @@ const BS=[
    T('Laura hat 3,60 m Zaun. Damit will sie ein rechteckiges Beet ganz umzäunen. Das Beet soll 1,20 m lang sein. Wie breit kann es sein?',0.6,'m',['Der Zaun geht einmal ganz um das Beet herum. Er ist also der Umfang.','Zwei Längen: 2 · 1,20 m. Was bleibt für zwei Breiten übrig?'],'3,60 m − 2 · 1,20 m = 1,20 m; 1,20 m : 2 = 0,60 m'),
    T('Wandle in m² um: <b>82,7 dm²</b>',0.827,'m²',['1 m² = 100 dm²','Teile durch 100.'],'82,7 : 100 = 0,827 m²')]},
  buchA:{1:'S. 16 Nr. 2; S. 17 Nr. 6, 8',2:'S. 16 Nr. 4; S. 17 Nr. 7, 12',3:'S. 16 Nr. 5; S. 17 Nr. 10, 13'},
+ vid:[{t:'Rechteck – Flächeninhalt',u:'https://youtu.be/F9OEh_AGzN8'},{t:'Rechteck – Umfang',u:'https://youtu.be/PyvIJn7575w'},{t:'Dreieck – Flächeninhalt',u:'https://youtu.be/UZSU-leMOKc'},{t:'Längenmaße umrechnen',u:'https://www.youtube.com/watch?v=iRh4wA6TVy4'},{t:'Flächenmaße umrechnen',u:'https://www.youtube.com/watch?v=bEgBxIdZZLs'}],
  heftbild:null},
 
 {t:'Der Umfang des Kreises',runden:true,std:3,buch:'S. 20/21',
@@ -222,6 +225,7 @@ const BS=[
    uD(31.8,'cm','Ein Messrad hat einen Durchmesser von <b>31,8 cm</b>. Wie weit rollt es bei einer Umdrehung?'),
    T('Ina näht eine runde Tischdecke für einen Tisch mit d = 1,20 m. Die Decke soll ringsum 25 cm über die Tischkante hängen. Rundherum am Rand der Decke näht sie ein buntes Band an. Wie viele Meter Band braucht sie?',5.34,'m',['Mach eine Skizze. Der Durchmesser der Decke ist größer als der Tisch!','Die Decke hängt links <u>und</u> rechts 25 cm über: d = 1,20 m + 0,25 m + 0,25 m.','Dann: U = d · π'],'d = 1,20 m + 2 · 0,25 m = 1,70 m<br>U = 1,70 m · 3,14 ≈ 5,34 m<br>Antwort: Sie braucht etwa 5,34 m Band.')]},
  buchA:{1:'S. 21 Nr. 6 a, b',2:'S. 21 Nr. 6, 7; S. 26 Nr. 3',3:'S. 21 Nr. 5; S. 26 Nr. 5; S. 27 Nr. 8, 12'},
+ vid:[{t:'Kreis – Flächeninhalt und Umfang (Teil Umfang)',u:'https://youtu.be/CAjWHNvYCU0'},{t:'Kreis – typische Aufgaben',u:'https://www.youtube.com/watch?v=OFiLAk04SDc'}],
  heftbild:'Heftbild 1: Der Kreis'},
 
 {t:'Durchmesser und Radius aus dem Umfang',runden:true,std:2,buch:'S. 22/23',
@@ -255,6 +259,7 @@ const BS=[
    rU(56.52,'m'),
    T('Ein Rad legt bei <b>10 Umdrehungen 20 m</b> zurück. Wie groß ist sein Durchmesser?',0.64,'m',['Wie weit kommt das Rad bei <b>einer</b> Umdrehung? Das ist der Umfang.','U = 20 m : 10. Dann: d = U : π'],'U = 20 m : 10 = 2 m<br>d = 2 m : 3,14 ≈ 0,64 m')]},
  buchA:{1:'S. 22 Nr. 3',2:'S. 23 Nr. 4, 5, 7',3:'S. 23 Nr. 6, 8'},
+ vid:[{t:'Durchmesser aus dem Umfang',u:'https://www.youtube.com/watch?v=ILD2SXP7LHU'},{t:'Radius aus dem Umfang',u:'https://youtu.be/AP4md4rF_fc'}],
  heftbild:null},
 
 {t:'Umfang zusammengesetzter Figuren',runden:true,std:2,ln:'klein',buch:'S. 24/25',
@@ -295,6 +300,7 @@ const BS=[
    T('Ein Beet besteht aus 4 Viertelkreisbögen mit r = 3 m. Wie lang ist die Metalleinfassung?',18.84,'m',['4 Viertelkreise ergeben zusammen einen ganzen Kreis.'],'d = 6 m<br>U = 6 m · 3,14 = 18,84 m'),
    T('Ein Kreisring hat außen d = 2,40 m. Der innere Kreis ist halb so groß. Wie viel länger ist die äußere Kreislinie?',3.77,'m',['Innen: d = 1,20 m.','Berechne beide Umfänge und ziehe sie voneinander ab.'],'7,54 m − 3,77 m ≈ 3,77 m')]},
  buchA:{1:'S. 24 Nr. 3 a',2:'S. 24 Nr. 1, 3; S. 25 Nr. 4',3:'S. 25 Nr. 5, 6; S. 27 Nr. 7, 13'},
+ vid:[{t:'Zusammengesetzte Figuren mit Kreisen',u:'https://www.youtube.com/watch?v=dG3gcxqcCF8'}],
  heftbild:'Heftbild 2: Zusammengesetzte Figur'},
 
 {t:'Quadratzahlen und Quadratwurzeln',std:2,buch:'S. 28/29',ohneTR:true,
@@ -323,6 +329,7 @@ const BS=[
    T('Ein Quadrat hat A = 640 m². Wie lang ist eine Seite? (runde)',25.3,'m',['a = √A','Nutze die √-Taste.'],'a = √640 ≈ 25,30 m'),
    T('Ein Quadrat hat a = 13,7 cm. Berechne den Flächeninhalt.',187.69,'cm²',['A = a²','13,7 · 13,7'],'A = 13,7² = 187,69 cm²')]},
  buchA:{1:'S. 28 Nr. 3, 4',2:'S. 28 Nr. 5; S. 29 Nr. 2, 3',3:'S. 29 Nr. 4, 5; S. 36 Nr. 1'},
+ vid:[{t:'Quadratzahlen bis 20 auswendig lernen',u:'https://youtu.be/Y_4w5HzU_ss'},{t:'Quadratwurzel ziehen',u:'https://youtu.be/MkcArrEhUQI'}],
  heftbild:null},
 
 {t:'Der Flächeninhalt des Kreises',runden:true,std:3,buch:'S. 30/31',
@@ -353,11 +360,12 @@ const BS=[
    aD(7,'m','Ein runder Sandkasten hat einen Durchmesser von <b>7 m</b>. Wie groß ist seine Fläche?')],
   3:[aD(1.8,'m','Frau Krause will ihren runden Sitzplatz (d = <b>1,80 m</b>) pflastern. Wie groß ist die Fläche?'),
    T('Im Baumarkt kostet das Pflaster 35 € pro m². Was kostet es für den Sitzplatz (A ≈ 2,54 m²)?',88.9,'€',['Preis = Fläche · Preis pro m²'],'2,54 · 35 € ≈ 88,90 €'),
-   MC('Die Gärtnerei verlangt einen Komplettpreis von 65 €. Welches Angebot ist günstiger?',['Baumarkt (ca. 89 €)','Gärtnerei (65 €)'],1,['Vergleiche die beiden Preise.'],'65 € ist weniger als 89 € → Gärtnerei.'),
+   MC('Die Gärtnerei verlangt einen Komplettpreis von 69 €. Welches Angebot ist günstiger?',['Baumarkt (ca. 89 €)','Gärtnerei (69 €)'],1,['Vergleiche die beiden Preise.'],'69 € ist weniger als 89 € → Gärtnerei.'),
    aD(20,'cm','Pizza Bambini hat <b>Ø 20 cm</b>. Wie groß ist ihre Fläche? (Ø bedeutet Durchmesser)'),
    aD(30,'cm','Pizza XL hat <b>Ø 30 cm</b>. Wie groß ist ihre Fläche?'),
    T('Wie oft passt die Bambini-Fläche (314 cm²) in die XL-Fläche (706,5 cm²)? Ist die XL-Pizza ihr Geld (doppelter Preis) wert?',2.25,'',['Teile: XL-Fläche : Bambini-Fläche'],'706,5 : 314 = 2,25 → Man bekommt mehr als doppelt so viel Pizza. Das Angebot ist gut!')]},
  buchA:{1:'S. 31 Nr. 6 a',2:'S. 31 Nr. 5, 6',3:'S. 31 Nr. 7, 8'},
+ vid:[{t:'Kreis – Flächeninhalt und Umfang (Teil Fläche)',u:'https://youtu.be/CAjWHNvYCU0'},{t:'Kreis – typische Aufgaben',u:'https://www.youtube.com/watch?v=OFiLAk04SDc'}],
  heftbild:'Heftbild 3: Kreis wird zum Rechteck'},
 
 {t:'Radius aus dem Flächeninhalt',runden:true,std:2,buch:'S. 32/33',
@@ -386,6 +394,7 @@ const BS=[
    dA(72.5,'m','Ein großes Rundzelt soll <b>72,5 m²</b> haben. Welchen Durchmesser braucht es mindestens?'),
    rA(1.56,'km')]},
  buchA:{1:'S. 32 Nr. 3 a, b',2:'S. 32 Nr. 2, 3; S. 33 Nr. 5',3:'S. 33 Nr. 4, 6'},
+ vid:[{t:'Kreis – Radius aus dem Flächeninhalt',u:'https://youtu.be/suzwj9mYEJg'}],
  heftbild:null},
 
 {t:'Flächeninhalt zusammengesetzter Figuren',runden:true,std:3,ln:'gross',buch:'S. 34/35',
@@ -427,6 +436,7 @@ const BS=[
    T('Ein Kreis mit r = 50 cm liegt genau in einem Quadrat mit 1 m × 1 m. Wie viel <b>Prozent</b> des Quadrats bedeckt der Kreis?',78.5,'%',['Rechne alles in cm: Quadrat = 100 cm · 100 cm.','Kreis: 50 · 50 · 3,14','Prozentsatz: ps = Pw / G · 100'],'G = 10 000 cm²; Pw = 7850 cm²<br>ps = 7850 / 10 000 · 100 = 78,5 %'),
    T('Familie Huber plant einen dreieckigen Sitzplatz (g = 5 m, h = 5 m). Ein runder Sitzplatz soll gleich groß sein. Welchen Durchmesser hat er?',4,'m',['Dreieck: A = g · h : 2','Dann rückwärts: r² = A : π, Wurzel, d = 2 · r'],'A = 12,5 m²<br>r² = 12,5 : 3,14 ≈ 3,981 → r ≈ 2,00 m<br>d ≈ 4 m')]},
  buchA:{1:'S. 35 Nr. 4 a',2:'S. 34 Nr. 1; S. 35 Nr. 4, 5',3:'S. 35 Nr. 6; S. 36 Nr. 4, 5; S. 37 Nr. 9, 10'},
+ vid:[{t:'Zusammengesetzte Flächen',u:'https://www.youtube.com/watch?v=d_nj9BN1MME'},{t:'Kreisring – Flächeninhalt',u:'https://www.youtube.com/watch?v=f4P0vTc7XpA'},{t:'Zusammengesetzte Figuren mit Kreisen',u:'https://www.youtube.com/watch?v=dG3gcxqcCF8'}],
  heftbild:'Heftbild 4: Zusammengesetzte Fläche'}
 ];
 
@@ -483,7 +493,7 @@ function drawStep(){
  const c=document.getElementById('cont'),b=S.b;let h='';
  if(S.step===0){h=`<h2>Check: Was kannst du schon?</h2>${b.ohneTR?'<div class="ln klein" style="margin:8px 0"><span class="ic">🚫</span><div>Ohne Taschenrechner! Rechne im Kopf oder auf deinem Blatt.</div></div>':''}<div class="hint">Jede Aufgabe kannst du nur <b>einmal</b> prüfen – <b>die erste Antwort zählt!</b><br>Du startest bei ★★★. Bei jeder falschen Antwort geht dein Niveau eine Stufe runter.</div><div class="clvl" id="clvl"></div>`+
   b.check.map((t,i)=>taskHTML(t,'c'+i,i+1,true)).join('')+`<div id="checkres"></div>`;}
- if(S.step===1){h=`<h2>Erklärung</h2>${b.erk}<h3>Wortspeicher</h3><div class="wort">${b.wort.map(w=>`<span>${w}</span>`).join('')}</div><p><button class="btn" onclick="setStep(2)">Weiter zum Merkheft →</button></p>`;}
+ if(S.step===1){h=`<h2>Erklärung</h2>${b.erk}${vidBox(b)}<h3>Wortspeicher</h3><div class="wort">${b.wort.map(w=>`<span>${w}</span>`).join('')}</div><p><button class="btn" onclick="setStep(2)">Weiter zum Merkheft →</button></p>`;}
  if(S.step===2){h=`<h2>Hefteintrag</h2><div class="hint">✍️ Schreibe den Hefteintrag sauber auf ein Blockblatt. Schreibe das <b>Datum an den Rand</b>. Überschrift unterstreichen! Abheften im Register <b>Mathe Merkheft</b>.${b.heftbild?`<br>🖼️ Hole dir bei Frau Gsell das <b>${b.heftbild}</b> zum Einkleben.`:''}</div><div class="merk"><div class="datum">Datum: ________</div>${b.merk}</div>
   <p>✅ Fertig? Hake „Merkheft“ auf deinem Laufzettel ab.</p><button class="btn" onclick="setStep(3)">Weiter zum Üben →</button>`;}
  if(S.step===3){const lv=S.lvl||S.rec||1;S.lvl=lv;
@@ -491,11 +501,11 @@ function drawStep(){
   <div class="lv">${[1,2,3].map(l=>`<button class="${l===lv?'on':''}" onclick="setLvl(${l})">${'★'.repeat(l)}${S.rec===l?'<span class="rec">dein Start</span>':''}</button>`).join('')}</div>
   <div class="progress"><div id="pbar" style="width:0"></div></div><p id="ptxt"><small class="m"></small></p>`+
   b.ueb[lv].map((t,i)=>taskHTML(t,'u'+lv+'_'+i,i+1)).join('')+
-  `<div class="box green">📖 <b>Weitere Aufgaben im Buch (${'★'.repeat(lv)}):</b> ${b.buchA[lv]}<br><small class="m">Die Lösungen liegen bei Frau Gsell am Pult zur Kontrolle.</small></div><div id="lvdone"></div>`;}
+  `<div class="box green">📄 <b>Weiter mit dem Arbeitsblatt ${'★'.repeat(lv)}:</b> Hol dir das Arbeitsblatt „Baustein ${S.n} – Niveau ${'★'.repeat(lv)}“ vom Materialtisch. Rechne in die Kästchen und hefte es danach im Register <b>Mathe Übung</b> ab.<br><small class="m">Die Lösungen liegen bei Frau Gsell am Pult zur Kontrolle.</small></div><div id="lvdone"></div>`;}
  if(S.step===4){h=hilfestation(b);}
  if(S.step===5){h=`<h2>Fertig? Prüfe dich selbst!</h2><div class="card">`+b.kann.map(k=>`<p>☐ ${k}</p>`).join('')+`</div>
   <p>Trage auf deinem <b>Laufzettel</b> ein, wie sicher du dich fühlst: 😊 😐 ☹️</p>`+
-  (b.ln?`<div class="ln ${b.ln}" style="font-size:22px"><span class="ic">🗣️</span><div>STOPP! Komm zu <b>Frau Gsell</b>.<br>Wir führen ein kurzes <b>Lerngespräch</b>. In der <b>nächsten Stunde</b> schreibst du den <b>${b.ln==='klein'?'kleinen':'großen'} Leistungsnachweis</b>.</div></div>
+  (b.ln?`<div class="ln ${b.ln}" style="font-size:22px"><span class="ic">🗣️</span><div>STOPP! Hol dir den <b>Lerngespräch-Check</b> vom Materialtisch. Bearbeite ihn allein und kreuze an, wie sicher du bist.<br>Dann komm damit zu <b>Frau Gsell</b>.<br>Wir führen ein kurzes <b>Lerngespräch</b>. In der <b>nächsten Stunde</b> schreibst du den <b>${b.ln==='klein'?'kleinen':'großen'} Leistungsnachweis</b>.</div></div>
   <p>Bis dahin: Wiederhole deine Hefteinträge und rechne Aufgaben aus „Übe weiter“ (Buch ${b.ln==='klein'?'S. 26/27':'S. 36/37'}).</p>`:'')+
   (S.n<BS.length?`<a class="btn" href="#b${S.n+1}">Weiter zu Baustein ${S.n+1} →</a>`:`<p class="big">🎉 Du hast alle Bausteine geschafft!</p>`)+
   `<p><small class="m">Wenn du fertig bist, darfst du dich an der <b>Expertenwand</b> als Expertin / Experte für Baustein ${S.n} eintragen.</small></p>`;}
@@ -521,7 +531,10 @@ function hilfestation(b){
  <details class="hk"><summary>🟧 Karte 3: So gehe ich Schritt für Schritt vor</summary><div class="in"><p>1. Lies die Aufgabe zweimal. Unterstreiche die Zahlen.<br>2. Schreibe auf: <b>gegeben</b> … <b>gesucht</b> …<br>3. Mache eine <b>Skizze</b> und trage die Zahlen ein.<br>4. Suche die passende <b>Formel</b> (Karte 2).<br>5. Setze die Zahlen ein und rechne. Mache vorher einen <b>Überschlag</b>.<br>6. Prüfe: Passt die <b>Einheit</b>? Ist das Ergebnis sinnvoll?<br>7. Schreibe einen <b>Antwortsatz</b>.</p></div></details>
  <details class="hk"><summary>🟪 Karte 4: Musteraufgabe ansehen</summary><div class="in"><p>Schau dir das <b>Beispiel im Hefteintrag</b> an. Es ist genauso aufgebaut wie deine Aufgaben – nur mit anderen Zahlen.</p><button class="btn small sec" onclick="setStep(2)">Zum Hefteintrag</button></div></details>
  <details class="hk"><summary>🟥 Karte 5: Typische Fehler</summary><div class="in">${fehlerKarte(S.n)}</div></details>
- <details class="hk"><summary>👥 Karte 6: Frag eine Expertin / einen Experten</summary><div class="in"><p>Schau an die <b>Expertenwand</b>: Wer hat Baustein ${S.n} schon geschafft? Frag dieses Kind. Experten geben dir Tipps – aber nicht die Lösung!</p></div></details>`;}
+ <details class="hk"><summary>📺 Karte 6: Schau dir ein Lernvideo an</summary><div class="in">${vidList(b)}</div></details>
+ <details class="hk"><summary>👥 Karte 7: Frag eine Expertin / einen Experten</summary><div class="in"><p>Schau an die <b>Expertenwand</b>: Wer hat Baustein ${S.n} schon geschafft? Frag dieses Kind. Experten geben dir Tipps – aber nicht die Lösung!</p></div></details>`;}
+function vidList(b){return `<p>Ein Video erklärt dir das Thema noch einmal Schritt für Schritt. Du kannst anhalten und zurückspulen. Nimm Kopfhörer!</p><div class="vids">`+b.vid.map(v=>`<a class="btn vid" href="${v.u}" target="_blank" rel="noopener">▶ ${v.t}</a>`).join('')+`</div><p><small class="m">Manche Videos schreiben U = 2 · π · r oder A = π · r². Das ist dasselbe wie unsere Formeln, nur anders aufgeschrieben.</small></p>`;}
+function vidBox(b){return `<div class="box pink"><h3 style="margin-top:0">📺 Tipp: Lernvideo</h3>${vidList(b)}</div>`;}
 function formelKarte(n){return({1:'Rechteck: U = 2 · a + 2 · b; A = a · b<br>Quadrat: U = 4 · a; A = a · a<br>Dreieck: A = g · h : 2',
  2:'d = 2 · r<br><b>U = d · π</b> (π ≈ 3,14)',3:'<b>d = U : π</b><br>r = d : 2',4:'Halbkreisbogen: <b>d · π : 2</b><br>Viertelkreisbogen: <b>d · π : 4</b><br>Dann alle Teile addieren.',
  5:'a² = a · a<br>√ ist die Umkehrung: √(a²) = a',6:'r = d : 2<br><b>A = r · r · π</b>',7:'A = r² · π<br>r² = A : π<br>r = √(r²)<br>d = 2 · r',8:'Halbkreis: <b>r · r · π : 2</b><br>Viertelkreis: <b>r · r · π : 4</b><br>Teilflächen addieren oder abziehen.'})[n];}
